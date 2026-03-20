@@ -6,5 +6,6 @@ C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Application\obj\Relea
 C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Application\obj\Release\netstandard2.0\Event.Application.AssemblyInfoInputs.cache
 C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Application\obj\Release\netstandard2.0\Event.Application.AssemblyInfo.cs
 C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Application\obj\Release\netstandard2.0\Event.Application.csproj.CoreCompileInputs.cache
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Application\obj\Release\netstandard2.0\Event.Application.sourcelink.json
 C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Application\obj\Release\netstandard2.0\Event.Application.dll
 C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Application\obj\Release\netstandard2.0\Event.Application.pdb

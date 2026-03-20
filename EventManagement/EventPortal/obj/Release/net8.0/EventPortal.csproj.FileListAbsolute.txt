@@ -161,6 +161,7 @@ C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\EventPortal\obj\Release\net
 C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\EventPortal\obj\Release\net8.0\EventPortal.MvcApplicationPartsAssemblyInfo.cache
 C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\EventPortal\obj\Release\net8.0\EventPortal.RazorAssemblyInfo.cache
 C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\EventPortal\obj\Release\net8.0\EventPortal.RazorAssemblyInfo.cs
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\EventPortal\obj\Release\net8.0\EventPortal.sourcelink.json
 C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\EventPortal\obj\Release\net8.0\rjimswa.dswa.cache.json
 C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\EventPortal\obj\Release\net8.0\rjsmrazor.dswa.cache.json
 C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\EventPortal\obj\Release\net8.0\rjsmcshtml.dswa.cache.json

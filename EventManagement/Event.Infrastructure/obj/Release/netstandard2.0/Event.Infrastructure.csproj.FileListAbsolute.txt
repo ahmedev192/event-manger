@@ -12,6 +12,7 @@ C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Infrastructure\obj\Re
 C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Infrastructure\obj\Release\netstandard2.0\Event.Infrastructure.AssemblyInfoInputs.cache
 C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Infrastructure\obj\Release\netstandard2.0\Event.Infrastructure.AssemblyInfo.cs
 C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Infrastructure\obj\Release\netstandard2.0\Event.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Infrastructure\obj\Release\netstandard2.0\Event.Infrastructure.sourcelink.json
 C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Infrastructure\obj\Release\netstandard2.0\Event.In.C4D122D3.Up2Date
 C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Infrastructure\obj\Release\netstandard2.0\Event.Infrastructure.dll
 C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Infrastructure\obj\Release\netstandard2.0\Event.Infrastructure.pdb

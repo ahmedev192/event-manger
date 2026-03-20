@@ -6,5 +6,6 @@ C:\Users\Ahmed\Desktop\Eveny-Manager\EventMaster-Service\EventMasterService.Core
 C:\Users\Ahmed\Desktop\Eveny-Manager\EventMaster-Service\EventMasterService.Core\obj\Release\netstandard2.0\EventMasterService.Core.AssemblyInfoInputs.cache
 C:\Users\Ahmed\Desktop\Eveny-Manager\EventMaster-Service\EventMasterService.Core\obj\Release\netstandard2.0\EventMasterService.Core.AssemblyInfo.cs
 C:\Users\Ahmed\Desktop\Eveny-Manager\EventMaster-Service\EventMasterService.Core\obj\Release\netstandard2.0\EventMasterService.Core.csproj.CoreCompileInputs.cache
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventMaster-Service\EventMasterService.Core\obj\Release\netstandard2.0\EventMasterService.Core.sourcelink.json
 C:\Users\Ahmed\Desktop\Eveny-Manager\EventMaster-Service\EventMasterService.Core\obj\Release\netstandard2.0\EventMasterService.Core.dll
 C:\Users\Ahmed\Desktop\Eveny-Manager\EventMaster-Service\EventMasterService.Core\obj\Release\netstandard2.0\EventMasterService.Core.pdb
