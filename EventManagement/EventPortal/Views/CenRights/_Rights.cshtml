@@ -1,0 +1,117 @@
+﻿@model Event.Core.Entities.DTO.usergrouprightsDTO;
+@{
+
+    List<Event.Core.Entities.DTO.rightsDTO> forms = ViewBag.Forms;
+
+    int mainmodcnt = forms.GroupBy(c => c.modulename).Count();
+    <input type="hidden" value="@mainmodcnt" id="mainmodcnt" />
+    List<string> modlist = forms.GroupBy(c => c.modulename).Select(c => c.Key).ToList();
+}
+
+@if (Model.rightslist != null)
+{
+
+    <div class="row">
+
+        @for (int i = 0; i < mainmodcnt; i++)
+        {
+            var modname = modlist[i];
+            <input type="hidden" value="@modname" id="Module_@i" />
+            <div class="col-sm-12">
+                <table class="table table-bordered" id="tbl_@modname@i">
+                    <thead class="theadclr">
+                        <tr class="bg-Theme"><th colspan="7"><center>@modname</center><input type="checkbox" id="chkAll_@modname" class="chkAll_@modname float-right mt-1" onclick="onCheckChange('@modname')" /></th></tr>
+                        <tr class="thead-light">
+                            <th style="width:25%">Form</th>
+                            <th style="width:150px">Add<input type="checkbox" id="chkAllAdd_@modname" class="chkAllAdd_@modname float-right mt-1" onclick="onCheckChange('@modname')" /></th>
+                            <th style="width:150px">Edit<input type="checkbox" id="chkAllEdit_@modname" class="chkAllEdit_@modname float-right mt-1" onclick="onCheckChange('@modname')" /></th>
+                            <th style="width:150px">Delete<input type="checkbox" id="chkAllDelete_@modname" class="chkAllDelete_@modname float-right mt-1" onclick="onCheckChange('@modname')" /></th>
+                            <th style="width:150px">Print<input type="checkbox" id="chkAllPrint_@modname" class="chkAllPrint_@modname float-right mt-1" onclick="onCheckChange('@modname')" /></th>
+                            <th style="width:150px">Export<input type="checkbox" id="chkAllExport_@modname" class="chkAllExport_@modname float-right mt-1" onclick="onCheckChange('@modname')" /></th>
+                            <th style="width:150px">View<input type="checkbox" id="chkAllView_@modname" class="chkAllView_@modname float-right mt-1" onclick="onCheckChange('@modname')" /></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            int cnt = 0;
+                            var subModName = "";
+                        }
+                        @foreach (var item in forms.Where(c => c.modulename == modname).OrderBy(c => c.rightsname))
+                        {
+                            if (item.rightsname != subModName)
+                            {
+                                subModName = item.rightsname;
+                                <tr><td colspan="7"><b>@subModName</b></td></tr>
+                            }
+                            <tr class="actualrow">
+                                @*<td><input type="hidden" id="rightsid_@item.modulename@cnt" value="@Model.rightslist.Where(c => c.rightsid == item.rightsid).Select(c => c.id).FirstOrDefault()" /><input type="hidden" id="@item.modulename@cnt" value="@item.rightsid" />@item.formname</td>*@
+                                <td><input type="hidden" id="rightsid_@item.modulename@cnt" value="@Model.rightslist.Where(c => c.rightsid == item.rightsid).Select(c => c.urightsid).FirstOrDefault()" /><input type="hidden" id="@item.modulename@cnt" value="@item.rightsid" /><input type="text" disabled id="name_@item.modulename@cnt" value="@item.rightsname" /></td>
+                                <td><input type="checkbox" class="chkAdd_@item.modulename  sec_uid sdsfsd" id="Add_@item.modulename@cnt" checked="@Model.rightslist.Where(c => c.rightsid == item.rightsid).Select(c => c.addrights).FirstOrDefault()" /></td>
+                                <td><input type="checkbox" class="chkEdit_@item.modulename" id="Edit_@item.modulename@cnt" checked="@Model.rightslist.Where(c => c.rightsid == item.rightsid).Select(c=>c.editrights).FirstOrDefault()" /></td>
+                                <td><input type="checkbox" class="chkDelete_@item.modulename" id="Delete_@item.modulename@cnt" checked="@Model.rightslist.Where(c => c.rightsid == item.rightsid).Select(c=>c.deleterights).FirstOrDefault()" /></td>
+                                <td><input type="checkbox" class="chkPrint_@item.modulename" id="Print_@item.modulename@cnt" checked="@Model.rightslist.Where(c => c.rightsid == item.rightsid).Select(c=>c.printrights).FirstOrDefault()" /></td>
+                                <td><input type="checkbox" class="chkExport_@item.modulename" id="Export_@item.modulename@cnt" checked="@Model.rightslist.Where(c => c.rightsid == item.rightsid).Select(c=>c.exportrights).FirstOrDefault()" /></td>
+                                <td><input type="checkbox" class="chkView_@item.modulename" id="View_@item.modulename@cnt" checked="@Model.rightslist.Where(c => c.rightsid == item.rightsid).Select(c=>c.viewrights).FirstOrDefault()" /></td>
+                            </tr>
+                            cnt++;
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+    </div>
+}
+else
+{
+    <div class="row">
+
+        @for (int i = 0; i < mainmodcnt; i++)
+        {
+            var modname = modlist[i];
+
+            <input type="hidden" value="@modname" id="Module_@i" />
+            <div class="col-sm-12">
+                <table class="table table-bordered" id="tbl_@modname@i">
+                    <thead class="theadclr">
+                        <tr class="bg-Theme"><th colspan="7"><center>@modname</center><input type="checkbox" id="chkAll_@modname" class="chkAll_@modname float-right mt-1" onclick="onCheckChange('@modname')" /></th></tr>
+                        <tr class="thead-light">
+                            <th style="width:25%">Form</th>
+                            <th style="width:150px">Add<input type="checkbox" id="chkAllAdd_@modname" class="chkAllAdd_@modname float-right mt-1" onclick="onCheckChange('@modname')" /></th>
+                            <th style="width:150px">Edit<input type="checkbox" id="chkAllEdit_@modname" class="chkAllEdit_@modname float-right mt-1" onclick="onCheckChange('@modname')" /></th>
+                            <th style="width:150px">Delete<input type="checkbox" id="chkAllDelete_@modname" class="chkAllDelete_@modname float-right mt-1" onclick="onCheckChange('@modname')" /></th>
+                            <th style="width:150px">Print<input type="checkbox" id="chkAllPrint_@modname" class="chkAllPrint_@modname float-right mt-1" onclick="onCheckChange('@modname')" /></th>
+                            <th style="width:150px">Export<input type="checkbox" id="chkAllExport_@modname" class="chkAllExport_@modname float-right mt-1" onclick="onCheckChange('@modname')" /></th>
+                            <th style="width:150px">View<input type="checkbox" id="chkAllView_@modname" class="chkAllView_@modname float-right mt-1" onclick="onCheckChange('@modname')" /></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            int cnt = 0;
+                            var subModName = "";
+                        }
+                        @foreach (var item in forms.Where(c => c.modulename == modname).OrderBy(c => c.modulename))
+                        {
+                            if (item.rightsname != subModName)
+                            {
+                                subModName = item.rightsname;
+                                <tr><td colspan="7"><b>@subModName</b></td></tr>
+                            }
+
+                            <tr class="actualrow">
+                                <td><input type="hidden" id="@item.modulename@cnt" value="@item.rightsid" /><input type="text" disabled id="name_@item.modulename@cnt" value="@item.rightsname" /></td>
+                                <td><input type="checkbox" class="chkAdd_@item.modulename  sec_uid" id="Add_@item.modulename@cnt" /></td>
+                                <td><input type="checkbox" class="chkEdit_@item.modulename" id="Edit_@item.modulename@cnt" /></td>
+                                <td><input type="checkbox" class="chkDelete_@item.modulename" id="Delete_@item.modulename@cnt" /></td>
+                                <td><input type="checkbox" class="chkPrint_@item.modulename" id="Print_@item.modulename@cnt" /></td>
+                                <td><input type="checkbox" class="chkExport_@item.modulename" id="Export_@item.modulename@cnt" /></td>
+                                <td><input type="checkbox" class="chkView_@item.modulename" id="View_@item.modulename@cnt" /></td>
+                            </tr>
+                            cnt++;
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+}

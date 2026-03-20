@@ -1,0 +1,146 @@
+﻿@model Event.Core.Entities.DTO.stallbookingDTO;
+@using DevExtreme.AspNet.Mvc;
+@using Event.Core.Resources;
+@using Event.Core.Entities.enums;
+
+@{
+    Layout = "_MasterDevLayout";
+}
+
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row ">
+            <div class="col-sm-6">
+                <h1 class="m-0 text-dark">@EventPortal.form_stallbooking</h1>
+            </div><!-- /.col -->
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item">@EventPortal.master</li>
+                    <li class="breadcrumb-item active">@EventPortal.form_stallbooking</li>
+                </ol>
+            </div><!-- /.col -->
+        </div><!-- /.row -->
+    </div><!-- /.container-fluid -->
+</div>
+<section class="content">
+    @using (Html.BeginForm(null, null, FormMethod.Post, new { name = "frm", id = "frm" }))
+    @using (Html.DevExtreme().ValidationGroup())
+    {
+        <!-- Default box -->
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            @Html.HiddenFor(m => m.bookingid)
+                            @Html.HiddenFor(m => m.openfrom)
+                            @Html.Label(EventPortal.code)
+                            @Html.DevExtreme().TextBoxFor(m => m.bookingcode).ID("bookingcode").Disabled(true)
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            @Html.Label(EventPortal.bookingdate)
+                            @Html.DevExtreme().DateBoxFor(m => m.bookingdate).Type(DateBoxType.Date).DisplayFormat("dd-MM-yyyy").ID("bookingdate")
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            @Html.Label(EventPortal.clientname)
+                            @(Html.DevExtreme().SelectBoxFor(m => m.clientid)
+                                .DataSource(ViewBag.clientmaster)
+                                .DisplayExpr("name")
+                                .ValueExpr("id")
+                                .ID("clientid")
+                                .Placeholder("Select Client").SearchEnabled(true))
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            @Html.Label(EventPortal.eventname)
+                            @(Html.DevExtreme().SelectBoxFor(m => m.eventid)
+                                .DataSource(ViewBag.eventmaster)
+                                .DisplayExpr("name")
+                                .ValueExpr("id")
+                                .ID("eventid")
+                                .OnValueChanged("onEventChage")
+                                .Placeholder("Select Event").SearchEnabled(true))
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            @Html.Label(EventPortal.stallno)
+                            <select asp-for="stallid" class="form-control" onchange="StallOnChange()">
+                                <option value="00000000-0000-0000-0000-000000000000">Select Stall</option>
+                            </select> 
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            @Html.Label(EventPortal.sectionname)
+                            <label id="lblsection" style="background:#ffffff; color: #087AEB; width:100%; font-weight: normal;font-family:Source Sans Pro; font-size:1.1rem;"><br /><br /><br />&nbsp;</label>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            @Html.Label(EventPortal.stallsize)
+                            <label id="lblstallsize" style="background:#ffffff; color: #087AEB; width:100%; font-weight: normal;font-family:Source Sans Pro; font-size:1.1rem;"><br /><br /><br />&nbsp;</label>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            @Html.Label(EventPortal.stalllayout)
+                            <label id="lblstalllayout" style="background:#ffffff; color: #087AEB; width:100%; font-weight: normal;font-family:Source Sans Pro; font-size:1.1rem;"><br /><br /><br />&nbsp;</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            @Html.Label(EventPortal.sectiontype)
+                            @(Html.DevExtreme().SelectBoxFor(m => m.sectiontype)
+                                .DataSource(ViewBag.sectiontype)
+                                .DisplayExpr("name")
+                                .ValueExpr("name")
+                                .ID("sectiontype")
+                                .OnValueChanged("onTypeChage")
+                                .Placeholder("Select Section Type").SearchEnabled(true))
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            @Html.Label(EventPortal.bookingamt)
+                            @Html.DevExtreme().TextBoxFor(m => m.bookingamt).MaxLength(10).ID("bookingamt")
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="card-footer">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="float-right">
+
+                            @(Html.DevExtreme().Button().ID("btnsubmit").Text(EventPortal.btn_Save).Type(ButtonType.Success).UseSubmitBehavior(false))
+                            @(Html.DevExtreme().Button().ID("buttoncancel").Text(EventPortal.btn_Cancel).Type(ButtonType.Normal).UseSubmitBehavior(false).OnClick("onbtncancel"))
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</section>
+@section Scripts {
+    <script src="~/js/C_stallbooking.js"></script>
+}
+

@@ -1,0 +1,415 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+https://go.microsoft.com/fwlink/?LinkID=208121. 
+-->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <_PublishTargetUrl>C:\Publish\EventPortal</_PublishTargetUrl>
+    <History>True|2025-06-05T03:17:13.7568082Z||;True|2025-05-10T17:47:56.7441003+05:30||;True|2025-05-04T15:02:03.5004437+05:30||;True|2025-04-30T09:55:33.1639570+05:30||;True|2025-04-21T14:17:47.9128284+05:30||;True|2025-04-20T16:33:02.5882532+05:30||;True|2025-04-10T12:16:37.2446603+05:30||;True|2025-04-10T10:17:07.7022575+05:30||;True|2025-04-06T11:22:58.5683459+05:30||;True|2025-04-03T10:03:32.8646175+05:30||;True|2025-04-02T01:24:22.6674587+05:30||;True|2025-04-01T14:25:47.6806998+05:30||;True|2025-03-31T22:51:48.5839050+05:30||;True|2025-03-31T13:25:49.5835198+05:30||;True|2025-03-31T09:37:31.7770479+05:30||;True|2025-03-26T20:57:09.4090581+05:30||;True|2025-03-26T01:49:41.7424343+05:30||;True|2025-03-24T09:47:13.4212932+05:30||;True|2025-03-24T09:39:20.5351093+05:30||;True|2025-03-20T08:33:10.7382000+05:30||;True|2025-03-13T12:22:34.0608274+05:30||;True|2025-03-13T12:15:34.1460126+05:30||;True|2025-03-08T15:24:09.4465928+05:30||;True|2025-03-08T14:13:52.8180112+05:30||;True|2025-02-12T13:56:47.4816360+05:30||;True|2025-02-12T13:54:01.2340417+05:30||;True|2025-02-10T09:26:40.0932922+05:30||;True|2025-02-08T09:47:53.4776640+05:30||;True|2025-02-06T03:39:42.1710336+05:30||;True|2025-02-05T22:15:11.0314026+05:30||;True|2025-01-27T16:45:59.3767365+05:30||;True|2025-01-25T12:33:29.6317718+05:30||;True|2025-01-25T12:01:11.6342163+05:30||;True|2025-01-25T11:17:39.1593150+05:30||;True|2025-01-23T13:30:59.0419711+05:30||;True|2025-01-20T22:25:02.0107313+05:30||;True|2025-01-20T18:18:38.5758504+05:30||;True|2025-01-17T09:50:10.3621911+05:30||;True|2025-01-11T18:50:25.1243591+05:30||;True|2025-01-09T18:14:26.0371430+05:30||;True|2025-01-07T10:38:53.1337806+05:30||;True|2025-01-07T00:42:11.4557375+05:30||;True|2025-01-06T21:34:00.8987926+05:30||;True|2025-01-06T12:20:32.2958219+05:30||;True|2025-01-06T11:54:50.0173244+05:30||;True|2025-01-01T18:47:21.8418368+05:30||;True|2024-12-28T19:28:26.0581668+05:30||;True|2024-12-26T19:15:41.7659565+05:30||;True|2024-12-23T17:44:54.8422308+05:30||;True|2024-12-23T11:46:04.8419458+05:30||;True|2024-12-14T11:38:02.1200799+05:30||;True|2024-12-14T10:36:52.9417833+05:30||;True|2024-12-09T13:42:45.1771009+05:30||;True|2024-12-08T11:23:47.9302771+05:30||;True|2024-12-07T19:28:15.1111053+05:30||;True|2024-12-04T10:41:05.2441309+05:30||;True|2024-12-04T10:15:11.1385735+05:30||;True|2024-12-03T11:49:55.7094810+05:30||;True|2024-11-15T16:00:29.9519301+05:30||;True|2024-11-14T18:23:39.2533740+05:30||;True|2024-11-14T17:53:34.3694862+05:30||;True|2024-11-14T17:26:20.5126755+05:30||;True|2024-11-12T00:56:46.5431295+05:30||;True|2024-11-11T23:53:59.6847276+05:30||;True|2024-11-11T15:52:24.5016412+05:30||;True|2024-10-23T16:34:41.5383807+05:30||;True|2024-10-23T16:05:02.8722019+05:30||;True|2024-10-23T15:09:45.9230813+05:30||;True|2024-10-23T02:09:02.1676046+05:30||;True|2024-10-22T15:31:32.6476561+05:30||;True|2024-10-20T22:10:48.7139644+05:30||;True|2024-10-17T03:32:55.4428200+05:30||;True|2024-10-10T13:54:10.1935617+05:30||;True|2024-10-09T00:56:54.6515604+05:30||;True|2024-10-08T04:06:39.9939237+05:30||;True|2024-10-07T14:21:39.4989125+05:30||;True|2024-10-04T18:14:33.0520119+05:30||;True|2024-10-04T16:52:35.9906538+05:30||;True|2024-10-02T12:42:11.1180942+05:30||;True|2024-10-02T10:22:12.9493834+05:30||;True|2024-10-01T18:26:28.6794114+05:30||;True|2024-09-30T18:48:36.6011394+05:30||;True|2024-09-27T04:42:41.2308167+05:30||;True|2024-09-27T03:23:35.8017091+05:30||;True|2024-09-27T01:42:29.3681487+05:30||;True|2024-09-26T12:16:27.6003633+05:30||;True|2024-09-26T11:56:38.8818611+05:30||;True|2024-09-26T11:00:14.1751233+05:30||;True|2024-09-16T09:32:35.0414902+05:30||;True|2024-09-14T11:55:36.4941364+05:30||;True|2024-09-13T18:03:26.4470083+05:30||;True|2024-09-13T17:27:29.7714720+05:30||;True|2024-09-12T17:12:39.9942349+05:30||;True|2024-09-12T16:56:05.9474399+05:30||;True|2024-09-12T14:44:32.9033398+05:30||;True|2024-09-11T13:53:17.0203206+05:30||;True|2024-09-11T13:33:04.2886516+05:30||;True|2024-08-30T11:53:10.2372682+05:30||;True|2024-08-30T11:49:19.1199872+05:30||;True|2024-08-29T20:42:50.7276841+05:30||;</History>
+    <LastFailureDetails />
+  </PropertyGroup>
+  <ItemGroup>
+    <File Include="wwwroot/dist/css/adminlte.css">
+      <publishTime>07/05/2022 10:15:00</publishTime>
+    </File>
+    <File Include="wwwroot/dist/css/adminlte.css.map">
+      <publishTime>07/05/2022 10:15:00</publishTime>
+    </File>
+    <File Include="wwwroot/dist/css/adminlte.min.css">
+      <publishTime>07/05/2022 10:15:00</publishTime>
+    </File>
+    <File Include="wwwroot/dist/css/adminlte.min.css.map">
+      <publishTime>07/05/2022 10:15:00</publishTime>
+    </File>
+    <File Include="wwwroot/dist/css/alt/adminlte.components.css">
+      <publishTime>07/05/2022 10:15:00</publishTime>
+    </File>
+    <File Include="wwwroot/dist/css/alt/adminlte.components.css.map">
+      <publishTime>07/05/2022 10:15:00</publishTime>
+    </File>
+    <File Include="wwwroot/dist/css/alt/adminlte.components.min.css">
+      <publishTime>07/05/2022 10:15:00</publishTime>
+    </File>
+    <File Include="wwwroot/dist/css/alt/adminlte.components.min.css.map">
+      <publishTime>07/05/2022 10:15:00</publishTime>
+    </File>
+    <File Include="wwwroot/dist/css/alt/adminlte.core.css">
+      <publishTime>07/05/2022 10:15:00</publishTime>
+    </File>
+    <File Include="wwwroot/dist/css/alt/adminlte.core.css.map">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/css/alt/adminlte.core.min.css">
+      <publishTime>07/05/2022 10:15:00</publishTime>
+    </File>
+    <File Include="wwwroot/dist/css/alt/adminlte.core.min.css.map">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/css/alt/adminlte.extra-components.css">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/css/alt/adminlte.extra-components.css.map">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/css/alt/adminlte.extra-components.min.css">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/css/alt/adminlte.extra-components.min.css.map">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/css/alt/adminlte.pages.css">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/css/alt/adminlte.pages.css.map">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/css/alt/adminlte.pages.min.css">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/css/alt/adminlte.pages.min.css.map">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/css/alt/adminlte.plugins.css">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/css/alt/adminlte.plugins.css.map">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/css/alt/adminlte.plugins.min.css">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/css/alt/adminlte.plugins.min.css.map">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/css/buttons.dataTables.min.css">
+      <publishTime>12/22/2020 23:38:20</publishTime>
+    </File>
+    <File Include="wwwroot/dist/css/buttons.dataTables.min.css.map">
+      <publishTime>07/05/2022 10:15:00</publishTime>
+    </File>
+    <File Include="wwwroot/dist/css/buttons.dataTables.min.min.css">
+      <publishTime>07/05/2022 10:15:00</publishTime>
+    </File>
+    <File Include="wwwroot/dist/css/buttons.dataTables.min.min.css.map">
+      <publishTime>07/05/2022 10:15:00</publishTime>
+    </File>
+    <File Include="wwwroot/dist/css/dataTables.min.css">
+      <publishTime>07/04/2022 20:30:38</publishTime>
+    </File>
+    <File Include="wwwroot/dist/css/dataTables.min.css.map">
+      <publishTime>07/05/2022 10:15:00</publishTime>
+    </File>
+    <File Include="wwwroot/dist/css/dataTables.min.min.css">
+      <publishTime>07/05/2022 10:15:00</publishTime>
+    </File>
+    <File Include="wwwroot/dist/css/dataTables.min.min.css.map">
+      <publishTime>07/05/2022 10:15:00</publishTime>
+    </File>
+    <File Include="wwwroot/dist/css/toastr.css">
+      <publishTime>12/22/2020 23:34:34</publishTime>
+    </File>
+    <File Include="wwwroot/dist/css/toastr.css.map">
+      <publishTime>07/05/2022 10:15:00</publishTime>
+    </File>
+    <File Include="wwwroot/dist/css/toastr.min.css">
+      <publishTime>07/05/2022 10:15:00</publishTime>
+    </File>
+    <File Include="wwwroot/dist/css/toastr.min.css.map">
+      <publishTime>07/05/2022 10:15:02</publishTime>
+    </File>
+    <File Include="wwwroot/dist/Images/sort_asc.png">
+      <publishTime>07/05/2022 05:18:02</publishTime>
+    </File>
+    <File Include="wwwroot/dist/Images/sort_both.png">
+      <publishTime>08/13/2022 13:38:22</publishTime>
+    </File>
+    <File Include="wwwroot/dist/Images/sort_desc.png">
+      <publishTime>07/05/2022 05:19:10</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/AdminLTELogo.png">
+      <publishTime>02/20/2021 03:48:38</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/avatar.png">
+      <publishTime>02/20/2021 03:48:38</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/avatar04.png">
+      <publishTime>02/20/2021 03:48:38</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/avatar2.png">
+      <publishTime>02/20/2021 03:48:38</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/avatar3.png">
+      <publishTime>02/20/2021 03:48:38</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/avatar5.png">
+      <publishTime>02/20/2021 03:48:38</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/boxed-bg.jpg">
+      <publishTime>02/20/2021 03:48:38</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/boxed-bg.png">
+      <publishTime>02/20/2021 03:48:38</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/chart-01.jpg">
+      <publishTime>02/20/2021 03:48:40</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/credit/american-express.png">
+      <publishTime>02/20/2021 03:48:52</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/credit/cirrus.png">
+      <publishTime>02/20/2021 03:48:52</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/credit/mastercard.png">
+      <publishTime>02/20/2021 03:48:52</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/credit/mestro.png">
+      <publishTime>02/20/2021 03:48:52</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/credit/paypal.png">
+      <publishTime>02/20/2021 03:48:52</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/credit/paypal2.png">
+      <publishTime>02/20/2021 03:48:52</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/credit/visa.png">
+      <publishTime>02/20/2021 03:48:52</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/curegenx.jpg">
+      <publishTime>03/02/2021 10:58:26</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/dashboardlogo.jpg">
+      <publishTime>10/09/2021 14:08:00</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/default-150x150.png">
+      <publishTime>02/20/2021 03:48:40</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/favicon.png">
+      <publishTime>10/09/2021 12:21:02</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/genderlinechart.jpg">
+      <publishTime>02/19/2021 22:20:14</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/genderpiechart.jpg">
+      <publishTime>02/19/2021 22:20:14</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/graph.PNG">
+      <publishTime>02/20/2021 03:48:40</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/graph1.jpg">
+      <publishTime>02/20/2021 03:48:40</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/How-Relox-Works.jpg">
+      <publishTime>08/16/2022 19:47:02</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/icons.png">
+      <publishTime>02/20/2021 03:48:40</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/linechart.jpg">
+      <publishTime>02/20/2021 03:48:40</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/logo.png">
+      <publishTime>03/02/2021 12:18:06</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/logo1.png">
+      <publishTime>10/09/2021 11:00:42</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/mainlogo.png">
+      <publishTime>10/09/2021 12:31:06</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/MultiUser.png">
+      <publishTime>08/16/2022 19:55:01</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/Pediatric.jpg">
+      <publishTime>02/20/2021 03:48:40</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/photo1.png">
+      <publishTime>02/20/2021 03:48:40</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/photo2.png">
+      <publishTime>02/20/2021 03:48:42</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/photo3.jpg">
+      <publishTime>02/20/2021 03:48:42</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/photo4.jpg">
+      <publishTime>02/20/2021 03:48:46</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/Preliminary.jpg">
+      <publishTime>02/20/2021 03:48:42</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/prod-1.jpg">
+      <publishTime>02/20/2021 03:48:42</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/prod-2.jpg">
+      <publishTime>02/20/2021 03:48:42</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/prod-3.jpg">
+      <publishTime>02/20/2021 03:48:42</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/prod-4.jpg">
+      <publishTime>02/20/2021 03:48:44</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/prod-5.jpg">
+      <publishTime>02/20/2021 03:48:44</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/reloximg/favicon.png">
+      <publishTime>09/27/2021 15:31:36</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/reloximg/favicon2.png">
+      <publishTime>09/30/2021 10:20:24</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/reloximg/faviconold.png">
+      <publishTime>07/15/2021 14:39:48</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/reloximg/relox_logo.png">
+      <publishTime>09/30/2021 12:01:50</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/reloximg/rllogo.png">
+      <publishTime>09/27/2021 15:29:40</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/reloximg/rllogoold.png">
+      <publishTime>09/30/2021 12:01:50</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/reloximg/rlogo.png">
+      <publishTime>07/11/2021 13:24:04</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/user.png">
+      <publishTime>10/09/2021 12:03:54</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/user1-128x128.jpg">
+      <publishTime>02/20/2021 03:48:44</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/user1.png">
+      <publishTime>10/09/2021 12:05:46</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/user2-160x160.jpg">
+      <publishTime>02/20/2021 03:48:44</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/user3-128x128.jpg">
+      <publishTime>02/20/2021 03:48:44</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/user4-128x128.jpg">
+      <publishTime>02/20/2021 03:48:44</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/user5-128x128.jpg">
+      <publishTime>02/20/2021 03:48:44</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/user6-128x128.jpg">
+      <publishTime>02/20/2021 03:48:44</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/user7-128x128.jpg">
+      <publishTime>02/20/2021 03:48:44</publishTime>
+    </File>
+    <File Include="wwwroot/dist/img/user8-128x128.jpg">
+      <publishTime>02/20/2021 03:48:46</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/adminlte.js">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/adminlte.js.map">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/adminlte.min.js">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/adminlte.min.js.map">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/buttons.html5.min.js">
+      <publishTime>12/22/2020 23:31:48</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/dataTables.buttons.min.js">
+      <publishTime>12/22/2020 23:27:54</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/dataTables.buttons.min.js.map">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/dataTables.buttons.min.min.js">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/dataTables.buttons.min.min.js.map">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/demo.js">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/jquery-3.5.1.js">
+      <publishTime>12/22/2020 23:18:18</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/jquery-3.5.1.js.map">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/jquery-3.5.1.min.js">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/jquery-3.5.1.min.js.map">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/jquery.dataTables.min.js">
+      <publishTime>12/22/2020 23:20:40</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/jquery.dataTables.min.js.map">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/jquery.dataTables.min.min.js">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/jquery.dataTables.min.min.js.map">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/jquery.validate.js">
+      <publishTime>12/22/2020 23:18:36</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/jquery.validate.js.map">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/jquery.validate.min.js">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/jquery.validate.min.js.map">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/jquery.validate.unobtrusive.min.js">
+      <publishTime>12/22/2020 23:19:00</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/jquery.validate.unobtrusive.min.js.map">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/jquery.validate.unobtrusive.min.min.js">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/jquery.validate.unobtrusive.min.min.js.map">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/jszip.min.js">
+      <publishTime>12/22/2020 23:28:34</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/pages/dashboard.js">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/pages/dashboard2.js">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/pages/dashboard3.js">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/pdfmake.min.js">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/toastr.js">
+      <publishTime>12/22/2020 23:09:04</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/toastr.js.map">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/toastr.min.js">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/toastr.min.js.map">
+      <publishTime>11/19/2019 12:11:28</publishTime>
+    </File>
+    <File Include="wwwroot/dist/js/vfs_fonts.js">
+      <publishTime>12/22/2020 23:30:36</publishTime>
+    </File>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,275 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = EventPortal
+build_property.RootNamespace = EventPortal
+build_property.ProjectDir = C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\EventPortal\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\EventPortal
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/agencymaster/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcYWdlbmN5bWFzdGVyXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/agencymaster/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcYWdlbmN5bWFzdGVyXExpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/CenCity/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2VuQ2l0eVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/CenCity/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2VuQ2l0eVxMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/CenCountry/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2VuQ291bnRyeVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/CenCountry/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2VuQ291bnRyeVxMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/CenHosp/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2VuSG9zcFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/CenHosp/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2VuSG9zcFxMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/CenLogin/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2VuTG9naW5cSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/CenOrg/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2VuT3JnXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/CenRights/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2VuUmlnaHRzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/CenRights/_Rights.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2VuUmlnaHRzXF9SaWdodHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/CenRole/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2VuUm9sZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/CenRole/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2VuUm9sZVxMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/CenState/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2VuU3RhdGVcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/CenState/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2VuU3RhdGVcTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/CenUser/ChangePassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2VuVXNlclxDaGFuZ2VQYXNzd29yZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/CenUser/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2VuVXNlclxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/CenUser/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2VuVXNlclxMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/CenUser/UserLog.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2VuVXNlclxVc2VyTG9nLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/clientmaster/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcY2xpZW50bWFzdGVyXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/clientmaster/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcY2xpZW50bWFzdGVyXExpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/eventcategory/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcZXZlbnRjYXRlZ29yeVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/eventcategory/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcZXZlbnRjYXRlZ29yeVxMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/EventDashboard/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRXZlbnREYXNoYm9hcmRcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/eventmaster/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcZXZlbnRtYXN0ZXJcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/eventmaster/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcZXZlbnRtYXN0ZXJcTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/eventtype/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcZXZlbnR0eXBlXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/eventtype/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcZXZlbnR0eXBlXExpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/hallmaster/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcaGFsbG1hc3RlclxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/hallmaster/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcaGFsbG1hc3RlclxMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/inventorymaster/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcaW52ZW50b3J5bWFzdGVyXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/inventorymaster/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcaW52ZW50b3J5bWFzdGVyXExpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/Master/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWFzdGVyXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/mstbusinesscategory/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcbXN0YnVzaW5lc3NjYXRlZ29yeVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/mstbusinesscategory/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcbXN0YnVzaW5lc3NjYXRlZ29yeVxMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/mstbusinesstype/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcbXN0YnVzaW5lc3N0eXBlXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/mstbusinesstype/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcbXN0YnVzaW5lc3N0eXBlXExpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/mstcategory/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcbXN0Y2F0ZWdvcnlcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/mstcategory/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcbXN0Y2F0ZWdvcnlcTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/mstservicetype/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcbXN0c2VydmljZXR5cGVcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/mstservicetype/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcbXN0c2VydmljZXR5cGVcTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/receiptentry/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NccmVjZWlwdGVudHJ5XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/receiptentry/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NccmVjZWlwdGVudHJ5XExpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/sectionmaster/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3Ncc2VjdGlvbm1hc3RlclxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/sectionmaster/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3Ncc2VjdGlvbm1hc3RlclxMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/Shared/_BlankDevLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9CbGFua0RldkxheW91dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/Shared/_MasterDevLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9NYXN0ZXJEZXZMYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/spacetype/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3Ncc3BhY2V0eXBlXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/spacetype/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3Ncc3BhY2V0eXBlXExpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/stallareamaster/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3Ncc3RhbGxhcmVhbWFzdGVyXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/stallareamaster/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3Ncc3RhbGxhcmVhbWFzdGVyXExpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/stallbooking/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3Ncc3RhbGxib29raW5nXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/stallbooking/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3Ncc3RhbGxib29raW5nXExpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/stalldesign/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3Ncc3RhbGxkZXNpZ25cSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/stallmaster/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3Ncc3RhbGxtYXN0ZXJcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/stallmaster/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3Ncc3RhbGxtYXN0ZXJcTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/zonemanagermaster/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3Ncem9uZW1hbmFnZXJtYXN0ZXJcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/zonemanagermaster/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3Ncem9uZW1hbmFnZXJtYXN0ZXJcTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Desktop/Eveny-Manager/EventManagement/EventPortal/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 

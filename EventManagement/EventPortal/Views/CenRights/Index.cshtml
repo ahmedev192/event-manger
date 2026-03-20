@@ -1,0 +1,112 @@
+﻿@model Event.Core.Entities.DTO.usergrouprightsDTO;
+@using DevExtreme.AspNet.Mvc;
+@using Event.Core.Resources;
+@using Event.Core.Entities.enums;
+
+@{
+    Layout = "_MasterDevLayout";
+}
+
+@{
+
+    List<Event.Core.Entities.DTO.rightsDTO> forms = ViewBag.Forms;
+
+    int mainmodcnt = forms.GroupBy(c => c.modulename).Count();
+    <input type="hidden" value="@mainmodcnt" id="mainmodcnt" />
+    List<string> modlist = forms.GroupBy(c => c.modulename).Select(c => c.Key).ToList();
+}
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                @*<h1 class="m-0 text-dark">Dashboard</h1>*@
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="#">@EventPortal.administrator</a></li>
+                    <li class="breadcrumb-item active">@EventPortal.rightsmanagement</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+<section class="content">
+    <div class="col-md-12">
+        <!-- general form elements disabled -->
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-sm-10">
+                        <h3 class="card-title">@EventPortal.rightsmanagement</h3>
+                    </div>
+                    <div class="col-sm-2">
+                        <div class="float-right">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- /.card-header -->
+            <div class="card-body">
+                <form id="frm">
+                    <div class="col-sm-12 row">
+                        <div class="col-sm-1">
+                            <div class="form-group">
+                                <label asp-for="groupname"></label>
+                            </div>
+                        </div>
+                        <div class="col-sm-3">
+                            <div class="form-group">
+                                @(Html.DevExtreme().SelectBoxFor(m => m.groupid)
+                                    .DataSource(ViewBag.role)
+                                    .DisplayExpr("name")
+                                    .ValueExpr("id")
+                                    .Placeholder("Select Group").OnValueChanged("onRoleChage").SearchEnabled(true))
+                            </div>
+                        </div>
+                    </div>
+                    @*/////////partial view*@
+                    <div id="partialView">
+                    </div>
+
+                    <div class="card-footer">
+                        <div class="row">
+                            <div class="col-sm-10">
+                            </div>
+                            <div class="col-sm-2">
+                                <div class="float-right">
+                                    @(Html.DevExtreme().Button().ID("btnsubmit").Text(EventPortal.btn_Save).Type(ButtonType.Success).UseSubmitBehavior(false))
+                                    @(Html.DevExtreme().Button().ID("buttoncancel").Text(EventPortal.btn_Cancel).Type(ButtonType.Normal).UseSubmitBehavior(false).OnClick("onbtncancel"))
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <!-- /.card-body -->
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/C_Rights.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("#partialView").load('@Url.Content("/CenRights/RightsPartial")');
+        });
+    </script>
+}
+
+<style>
+    .table .thead-light th {
+        padding: 5px;
+    }
+
+    .table .bg-info th {
+        padding: 5px;
+    }
+</style>
+
+
+
+

@@ -1,0 +1,12 @@
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Core\bin\Release\netstandard2.0\Event.Core.deps.json
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Core\bin\Release\netstandard2.0\Event.Core.dll
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Core\bin\Release\netstandard2.0\Event.Core.pdb
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Core\obj\Release\netstandard2.0\Event.Core.csproj.AssemblyReference.cache
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Core\obj\Release\netstandard2.0\Event.Core.Resources.EventPortal.resources
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Core\obj\Release\netstandard2.0\Event.Core.csproj.GenerateResource.cache
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Core\obj\Release\netstandard2.0\Event.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Core\obj\Release\netstandard2.0\Event.Core.AssemblyInfoInputs.cache
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Core\obj\Release\netstandard2.0\Event.Core.AssemblyInfo.cs
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Core\obj\Release\netstandard2.0\Event.Core.csproj.CoreCompileInputs.cache
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Core\obj\Release\netstandard2.0\Event.Core.dll
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Core\obj\Release\netstandard2.0\Event.Core.pdb

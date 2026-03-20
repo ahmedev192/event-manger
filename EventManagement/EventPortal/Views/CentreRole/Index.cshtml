@@ -1,0 +1,70 @@
+﻿@using Relox.Core.Resources;
+@model Relox.Core.Entities.CentrePortal.DTO.m_roleDTO;
+@{ Layout = "_CentreDevLayout"; }
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row ">
+            <div class="col-sm-6">
+                <h1 class="m-0 text-dark">@CentrePortal.form_rolemaster</h1>
+            </div><!-- /.col -->
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item">Administrator</li>
+                    <li class="breadcrumb-item active">Role Master </li>
+                </ol>
+            </div><!-- /.col -->
+        </div><!-- /.row -->
+    </div><!-- /.container-fluid -->
+</div>
+<section class="content">
+     @using (Html.BeginForm())
+    {
+        using (Html.DevExtreme().ValidationGroup())
+        {<!-- Default box -->
+    <div class="card">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.rolecode)
+                        @Html.DevExtreme().TextBoxFor(m => m.rolecode)
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.rolename)
+                        @Html.DevExtreme().TextBoxFor(m => m.rolename)
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.status)
+                        @Html.DevExtreme().SelectBoxFor(m => m.status)
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <div class="row">
+                <div class="col-12">
+                    <div class="float-right">
+                        @(Html.DevExtreme().Button().ID("button").Text(CentrePortal.btn_Save).Type(ButtonType.Success).UseSubmitBehavior(true))
+                        @(Html.DevExtreme().Button().ID("buttoncancel").Text(CentrePortal.btn_Cancel).Type(ButtonType.Normal).UseSubmitBehavior(false).OnClick("onbtncancel"))
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> 
+                    }
+        }
+</section>
+<script type="text/javascript">
+    function onbtncancel() {
+        window.location.href = "../CentreRole/List";
+    }
+</script>

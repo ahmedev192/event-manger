@@ -1,0 +1,208 @@
+﻿@model Event.Core.Entities.DTO.m_loginDTO;
+@using Event.Core.Resources;
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title> @EventPortal.rvlTitle | @EventPortal.login</title>
+    <!-- favicon -->
+    <link rel="icon" type="image/png" href="dist/img/Eventimg/favicon.png" />
+    <!-- Tell the browser to be responsive to screen width -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="~/plugins/fontawesome-free/css/all.min.css">
+    <!-- Ionicons -->
+    <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+    <!-- icheck bootstrap -->
+    <link rel="stylesheet" href="~/plugins/icheck-bootstrap/icheck-bootstrap.min.css">
+    <!-- Theme style -->
+    <link rel="stylesheet" href="~/dist/css/adminlte.min.css">
+    <!-- Google Font: Source Sans Pro -->
+
+    <link rel="stylesheet" href="~/plugins/fontawesome-free/css/all.min.css">
+    <!-- Ionicons -->
+    <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+    <!-- Tempusdominus Bbootstrap 4 -->
+    <link rel="stylesheet" href="~/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
+    <!-- iCheck -->
+    <link rel="stylesheet" href="~/plugins/icheck-bootstrap/icheck-bootstrap.min.css">
+    <!-- JQVMap -->
+    <link rel="stylesheet" href="~/plugins/jqvmap/jqvmap.min.css">
+    <!-- Theme style -->
+    <link rel="stylesheet" href="~/dist/css/adminlte.min.css">
+    <!-- overlayScrollbars -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/css/all.min.css">
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
+
+    <script src="@Url.Content("~/dist/js/jquery.dataTables.min.js")" type="text/javascript"></script>
+    <script src="@Url.Content("~/plugins/select2/js/select2.full.min.js")"></script>
+    <script src="@Url.Content("~/build/js/bootstrap-datetimepicker.min.js")"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
+    <script src="@Url.Content("~/dist/js/jquery.validate.js")" type="text/javascript"></script>
+    <script src="@Url.Content("~/dist/js/jquery.validate.unobtrusive.min.js")" type="text/javascript"></script>
+    <script src="@Url.Content("~/dist/js/toastr.js")" type="text/javascript"></script>
+    <script src="~/js/C_Login.js"></script>
+    <link rel="stylesheet" href="~/build/css/style.css">
+    <style>
+        .login-container {
+            margin-top: 5%;
+            margin-bottom: 5%;
+        }
+
+        .login-form-1 {
+            padding: 0.1%;
+            min-height: 450px;
+            box-shadow: 0 5px 8px 0 rgba(0, 0, 0, 0.2), 0 9px 26px 0 rgba(0, 0, 0, 0.19);
+        }
+
+            .login-form-1 h3 {
+                text-align: center;
+                color: #333;
+            }
+
+        .login-form-2 {
+            padding: 0.1%;
+            /* background: #008080; */
+            background: #076C78;
+            box-shadow: 0 5px 8px 0 rgba(0, 0, 0, 0.2), 0 9px 26px 0 rgba(0, 0, 0, 0.19);
+        }
+
+            .login-form-2 h3 {
+                text-align: center;
+                color: #fff;
+            }
+
+        .login-container form {
+            padding: 10%;
+        }
+
+        .btnSubmit {
+            width: 50%;
+            border-radius: 1rem;
+            padding: 1.5%;
+            border: none;
+            cursor: pointer;
+        }
+
+        .login-form-1 .btnSubmit {
+            font-weight: 600;
+            color: #fff;
+            background-color: #0062cc;
+        }
+
+        .login-form-2 .btnSubmit {
+            font-weight: 600;
+            color: #0062cc;
+            background-color: #fff;
+        }
+
+        .login-form-2 .ForgetPwd {
+            color: #fff;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .login-form-1 .ForgetPwd {
+            color: #0062cc;
+            font-weight: 600;
+            text-decoration: none;
+        }
+    </style>
+    <style>
+        #header {
+            position: relative;
+            min-height: 150px;
+        }
+
+        #header-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+    </style>
+</head>
+
+<body class="hold-transition login-page">
+
+    <div class="container login-container">
+
+        <div class="row">
+            <div class="col-md-12" style="color: white;background-color: #F99E43;font-weight: bold;text-align: center;height: 30px;vertical-align: middle;padding-top: 7px;font-size: 12px;">
+                &nbsp;
+            </div>
+        </div>
+
+        <div class="row" style="background-color:#E8F5FE">
+            <div class="col-md-2 col-sm-3 mt-3 mb-3">
+                <img src="~/dist/img/logo.jpg" style="height:100px;width:100px;" class="img-fluid">
+            </div>
+            <div class="col-md-7 col-sm-6">
+                <h1 style="text-align: center;padding-top: 30px;color: #141d32;font-weight: bold;">Event Management Portal</h1>
+            </div>
+            <div class="col-md-3 col-sm-3">
+                
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 login-form-1">
+                <img src="~/dist/img/ggjs-logo-1.jpg" style="height:400px;width:570px;" class="img-fluid" />
+                <div style="margin-top:7px; margin-left:12px;text-align:center; color:#9a009f;font-weight:bold;font-size:14px;vertical-align:text-bottom">
+                    Support Helpline No:
+                    <p>Software Support & Training related query :- +91 8980 808 147 </p>
+                    <p>Email us :- shashangborikar@outlook.com </p>
+                </div>
+            </div>
+            <div class="col-md-6 login-form-2">
+                <br />
+                <h3><img src="~/dist/img/MultiUser.png" class="img-fluid" style="height:80px;width:80px;text-align:center;" /></h3>
+                <h3 style="margin-top:10px;">Login into Event Management Portal</h3>
+
+                <form>
+                    <div class="input-group" style="margin-top:-10px; margin-left:12px; width:400px; ">
+                        <div class="input-group-append">
+                            <div class="input-group-text">
+                                <span class="fas fa-user"></span>
+                            </div>
+                        </div>
+                        <input type="email" class="form-control" id="username"  placeholder="User Name">
+                    </div>
+                    <div class="input-group" style="margin-top:7px; margin-left:12px;text-align:center; width:400px;  ">
+                        <div class="input-group-append">
+                            <div class="input-group-text">
+                                <span class="fas fa-lock"></span>
+                            </div>
+                        </div>
+                        <input type="password" class="form-control" id="password" placeholder="Password">
+                    </div>
+
+                    <div class="form-group" style="margin-top:7px; margin-left:12px;text-align:center; ">
+                        <input type="button" id="loginbutton" value="@EventPortal.SignIn"
+                               style="color: white;font-weight: bold;background-color: #28a745;height:40px;font-size:20px;padding-top:2px;width:400px"
+                               class="btn btn-block btn-md" onclick="VerifyLogin()">
+                    </div>
+                    <div class="form-group" style="margin-top:7px; margin-left:12px;text-align:center; color:red;font-weight:bold;font-size:14px;">
+                        <span id="spnErrorMsg"></span>
+                    </div></form>
+                
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12" style="color: white;background-color: #F99E43;font-weight: bold;text-align: center;height: 40px;vertical-align: middle;padding-top: 7px;font-size: 18px;">
+                
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
+

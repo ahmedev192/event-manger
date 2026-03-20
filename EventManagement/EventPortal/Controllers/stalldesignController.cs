@@ -1,0 +1,218 @@
+using Event.Controllers;
+using Event.Core.Entities.DTO;
+using Event.Core.Entities.Enums;
+using EventPortal.Manager;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.FileProviders;
+using Newtonsoft.Json;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.SqlClient;
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Threading.Tasks;
+
+namespace EventPortal.Controllers
+{
+    public class stalldesignController : CenBaseController
+    {
+        private readonly IConfiguration _configuration;
+        private readonly string PortalUrl;
+        private readonly string ServiceURL;
+        private readonly string ServiceApiURL;
+        GeneralEntity clsgen = new GeneralEntity();
+        string constr = "";
+        CenCommonManager<eventmasterDTO> cm = new CenCommonManager<eventmasterDTO>();
+
+        public stalldesignController(IHttpContextAccessor httpContextAccessor, IMemoryCache memoryCache, IConfiguration configuration)
+        {
+            _configuration = configuration;
+            PortalUrl = _configuration.GetValue<string>("MySettings:PortalUrl");
+            ServiceURL = _configuration.GetValue<string>("MySettings:MasterUrl");
+            constr = _configuration.GetConnectionString("DefaultConnection");
+            ServiceApiURL = ServiceURL + "eventmaster/";
+        }
+
+        public async Task<IActionResult> Index(string id)
+        {
+            stalldesignViewModel model = new stalldesignViewModel();
+
+            string sqlstr = "";
+            DataTable dt;
+            try
+            {
+
+                if (!String.IsNullOrEmpty(id))
+                {
+                    sqlstr = "";
+                    sqlstr = " select stallbooking.bookingid,stallbooking.bookingcode,stallbooking.bookingdate,clientname,cityname,statename,contactperson,eventname,hallno,sectionname,stallno,area,stallbookinglist.bookingamt,receiptamt,pendamt " +
+                                        " from stallbooking " +
+                                        " inner join stallbookinglist on (stallbooking.bookingid=stallbookinglist.bookingid) " +
+                                        " where stallbooking.bookingid='" + id + "' ";
+                    dt = clsgen.FillDataTable(sqlstr, "stall", constr);
+                    if (dt.Rows.Count > 0)
+                    {
+                        model.bookingid = Guid.Parse(clsgen.Null2Str(dt.Rows[0]["bookingid"]));
+                        model.bookingcode = clsgen.Null2Str(dt.Rows[0]["bookingcode"]);
+                        model.bookingdate = Convert.ToDateTime(dt.Rows[0]["bookingdate"]);
+                        model.bookingdt = Convert.ToDateTime(dt.Rows[0]["bookingdate"]).ToString("dd/MM/yyyy");
+
+                        model.clientname = clsgen.Null2Str(dt.Rows[0]["clientname"]);
+                        model.cityname = clsgen.Null2Str(dt.Rows[0]["cityname"]);
+                        model.statename = clsgen.Null2Str(dt.Rows[0]["statename"]);
+                        model.contactperson = clsgen.Null2Str(dt.Rows[0]["contactperson"]);
+                        model.eventname = clsgen.Null2Str(dt.Rows[0]["eventname"]);
+                        model.hallno = clsgen.Null2Str(dt.Rows[0]["hallno"]);
+                        model.sectionname = clsgen.Null2Str(dt.Rows[0]["sectionname"]);
+                        model.stallno = clsgen.Null2Str(dt.Rows[0]["stallno"]);
+                        model.area = clsgen.Null2Str(dt.Rows[0]["area"]);
+                        model.bookingamt = clsgen.Null2Dbl(dt.Rows[0]["bookingamt"]);
+                        model.receiptamt = clsgen.Null2Dbl(dt.Rows[0]["receiptamt"]);
+                        model.pendamt = clsgen.Null2Dbl(dt.Rows[0]["pendamt"]);
+                    }
+
+                    // Room size (in inches) from `stallbooking` -> `stallmaster`.
+                    model.gridInches = 6; // default grid size; user can change in the UI.
+                    sqlstr = " select stallmaster.stallsize1 as roomwidthinches, stallmaster.stallsize2 as roomdepthinches " +
+                              " from stallbooking " +
+                              " inner join stallmaster on (stallbooking.stallid=stallmaster.stallid) " +
+                              " where stallbooking.bookingid='" + id + "' ";
+                    dt = clsgen.FillDataTable(sqlstr, "stallmaster", constr);
+                    if (dt.Rows.Count > 0)
+                    {
+                        model.roomWidthInches = clsgen.Null2lng(dt.Rows[0]["roomwidthinches"]);
+                        model.roomDepthInches = clsgen.Null2lng(dt.Rows[0]["roomdepthinches"]);
+                    }
+
+                    // Active inventory items from `inventorymaster` (rectangles to place).
+                    model.inventoryItems = new List<roomdesigninventoryitemDTO>();
+                    sqlstr = " select id,itemcode,itemname,itemlength,itemwidth,recstatus " +
+                              " from inventorymaster " +
+                              " where isnull(recstatus,'')='Active' ";
+                    dt = clsgen.FillDataTable(sqlstr, "inventorymaster", constr);
+                    if (dt.Rows.Count > 0)
+                    {
+                        for (int cnt = 0; cnt < dt.Rows.Count; cnt++)
+                        {
+                            model.inventoryItems.Add(new roomdesigninventoryitemDTO
+                            {
+                                inventoryId = Guid.Parse(clsgen.Null2Str(dt.Rows[cnt]["id"])),
+                                itemcode = clsgen.Null2Str(dt.Rows[cnt]["itemcode"]),
+                                itemname = clsgen.Null2Str(dt.Rows[cnt]["itemname"]),
+                                // Map InventoryMaster -> canvas:
+                                // - `itemlength` => X width
+                                // - `itemwidth`  => Y depth
+                                widthInches = clsgen.Null2lng(dt.Rows[cnt]["itemlength"]),
+                                depthInches = clsgen.Null2lng(dt.Rows[cnt]["itemwidth"])
+                            });
+                        }
+                    }
+
+                    // Previously saved room layout (optional).
+                    model.jsonLayout = "";
+                    sqlstr = " select JsonLayout " +
+                              " from roomdesign " +
+                              " where AllocationId='" + id + "' ";
+                    try
+                    {
+                        dt = clsgen.FillDataTable(sqlstr, "roomdesign", constr);
+                        if (dt.Rows.Count > 0)
+                        {
+                            model.jsonLayout = clsgen.Null2Str(dt.Rows[0]["JsonLayout"]);
+                        }
+                    }
+                    catch
+                    {
+                        model.jsonLayout = "";
+                    }
+
+                }
+
+            }
+            catch (Exception ex)
+            {
+
+                throw;
+            }
+
+            return View(model);
+        }
+
+        public class saveRoomDesignRequest
+        {
+            // `AllocationId` is the booking id coming from the URL.
+            public Guid allocationId { get; set; }
+            // Room layout JSON (kept as serialized JSON string).
+            public string jsonLayout { get; set; }
+        }
+
+        [HttpPost]
+        public async Task<JsonResult> SaveLayout([FromBody] saveRoomDesignRequest request)
+        {
+            try
+            {
+                if (request == null || request.allocationId == Guid.Empty)
+                {
+                    Response.StatusCode = (int)HttpStatusCode.BadRequest;
+                    return Json("AllocationId is required.");
+                }
+
+                var jsonLayout = request.jsonLayout ?? "{}";
+
+                // NOTE: `roomdesign` table is created by a separate SQL script (roomdesign).
+                string sqlstr = @"
+IF EXISTS (SELECT 1 FROM roomdesign WHERE AllocationId = @AllocationId)
+BEGIN
+    UPDATE roomdesign
+    SET JsonLayout = @JsonLayout,
+        ModifiedOn = GETDATE()
+    WHERE AllocationId = @AllocationId;
+END
+ELSE
+BEGIN
+    INSERT INTO roomdesign (DesignId, AllocationId, JsonLayout, ModifiedOn)
+    VALUES (@DesignId, @AllocationId, @JsonLayout, GETDATE());
+END";
+
+                using (var con = new SqlConnection(constr))
+                using (var cmd = new SqlCommand(sqlstr, con))
+                {
+                    cmd.Parameters.AddWithValue("@AllocationId", request.allocationId);
+                    cmd.Parameters.AddWithValue("@JsonLayout", jsonLayout);
+                    cmd.Parameters.AddWithValue("@DesignId", Guid.NewGuid());
+
+                    await con.OpenAsync();
+                    await cmd.ExecuteNonQueryAsync();
+                }
+
+                Response.StatusCode = (int)HttpStatusCode.OK;
+                return Json(Event.Core.Resources.EventPortal.success_message);
+            }
+            catch (Exception ex)
+            {
+                Response.StatusCode = (int)HttpStatusCode.BadRequest;
+                var msg = ex.Message ?? "Save failed.";
+                if (msg.IndexOf("roomdesign", StringComparison.OrdinalIgnoreCase) >= 0 &&
+                    msg.IndexOf("Invalid object name", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    return Json("Database table `roomdesign` is missing. Run `create_roomdesign_table.sql` first.");
+                }
+
+                if (msg.IndexOf("Could not open a connection", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    msg.IndexOf("Login failed", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    return Json("Database connection error while saving the room design. Try again or contact your admin.");
+                }
+
+                return Json(msg);
+            }
+        }
+
+    }
+}

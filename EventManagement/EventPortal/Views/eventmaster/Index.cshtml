@@ -1,0 +1,400 @@
+﻿@model Event.Core.Entities.DTO.eventmasterDTO;
+@using DevExtreme.AspNet.Mvc;
+@using Event.Core.Resources;
+@using Event.Core.Entities.enums;
+
+@{
+    Layout = "_MasterDevLayout";
+}
+
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row ">
+            <div class="col-sm-6">
+                <h1 class="m-0 text-dark">@EventPortal.form_eventmaster</h1>
+            </div><!-- /.col -->
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item">@EventPortal.Home</li>
+                    <li class="breadcrumb-item active">@EventPortal.form_eventmaster</li>
+                </ol>
+            </div><!-- /.col -->
+        </div><!-- /.row -->
+    </div><!-- /.container-fluid -->
+</div>
+<section class="content">
+    @* <form method="post" data-ajax="true" data-ajax-url="/eventmaster" data-ajax-method="Index" data-ajax-failure="onFailed" data-ajax-success="onSuccess"> *@
+        @using (Html.BeginForm(null, null, FormMethod.Post, new { name = "frm", id = "frm" }))
+        {
+        @using (Html.DevExtreme().ValidationGroup())
+        {
+            <!-- Default box -->
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                @Html.HiddenFor(m => m.eventid)
+                                @Html.Label(@EventPortal.code)
+                                @Html.DevExtreme().TextBoxFor(m => m.eventcode).MaxLength(20).ID("eventcode")
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                @Html.Label(@EventPortal.eventtype)
+                                @(Html.DevExtreme().SelectBoxFor(m => m.eventtype)
+                                    .DataSource(ViewBag.eventtype)
+                                    .DisplayExpr("name")
+                                    .ValueExpr("id")
+                                    .ID("eventtype")
+                                    .Placeholder("Select Event Type").SearchEnabled(true))
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                @Html.Label(@EventPortal.eventcategory)
+                                @(Html.DevExtreme().SelectBoxFor(m => m.eventcategory)
+                                    .DataSource(ViewBag.eventcategory)
+                                    .DisplayExpr("name")
+                                    .ValueExpr("id")
+                                    .ID("eventcategory")
+                                    .Placeholder("Select Event Category").SearchEnabled(true))
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                @Html.Label(@EventPortal.eventshname)
+                                @Html.DevExtreme().TextBoxFor(m => m.eventshname).MaxLength(100).ID("eventshname")
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                @Html.Label(@EventPortal.eventname)
+                                @Html.DevExtreme().TextBoxFor(m => m.eventname).MaxLength(150).ID("eventname")
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                @Html.Label(@EventPortal.eventstartdate)
+                                @Html.DevExtreme().DateBoxFor(m => m.eventstartdate).Type(DateBoxType.Date).DisplayFormat("dd-MM-yyyy").ID("eventstartdate")
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                @Html.Label(@EventPortal.eventenddate)
+                                @Html.DevExtreme().DateBoxFor(m => m.eventenddate).Type(DateBoxType.Date).DisplayFormat("dd-MM-yyyy").ID("eventenddate")
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                @Html.Label(@EventPortal.eventstarttime)
+                                @Html.DevExtreme().DateBoxFor(m => m.eventstarttime).Type(DateBoxType.Time).DisplayFormat("HH:mm").ID("eventstarttime")
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                @Html.Label(@EventPortal.eventendtime)
+                                @Html.DevExtreme().DateBoxFor(m => m.eventendtime).Type(DateBoxType.Time).DisplayFormat("HH:mm").ID("eventendtime")
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                @Html.Label(@EventPortal.eventtimezone)
+                                @Html.DevExtreme().TextBoxFor(m => m.eventtimezone).ID("eventtimezone")
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                @Html.Label(@EventPortal.address)
+                                @Html.DevExtreme().TextAreaFor(m => m.eventaddr).ID("address").Height(100)
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                @Html.Label(@EventPortal.cityname)
+                                @(Html.DevExtreme().SelectBoxFor(m => m.cityid).ID("cityid")
+                                    .DataSource(ViewBag.citymaster)
+                                    .DisplayExpr("name")
+                                    .ValueExpr("id")
+                                    .ID("cityid")
+                                    .Placeholder("Select City").OnValueChanged("onCityChage").SearchEnabled(true))
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                @Html.Label(@EventPortal.statename)
+                                @(Html.DevExtreme().SelectBoxFor(m => m.stateid).ID("stateid")
+                                    .Placeholder("Select State").SearchEnabled(true))
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                @Html.Label(@EventPortal.countryname)
+                                @(Html.DevExtreme().SelectBoxFor(m => m.countryid).ID("countryid")
+                                    .Placeholder("Select Country").SearchEnabled(true))
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                @Html.Label(@EventPortal.totalstall)
+                                @Html.DevExtreme().TextBoxFor(m => m.totalstall).MaxLength(5).ID("totalstall")
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="card-body">
+                    <div class="card">
+                        <div class="card card-info">
+                            <div class="card-header">
+                                <h3 class="card-title">Hall Entry</h3>
+                            </div>
+                        </div>
+
+                        <div class="card-header">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="card">
+                                        <div class="card-body">
+
+                                            <div class="row">
+                                                <div class="col-md-3">
+                                                    <div class="form-group">
+                                                        @Html.Hidden("dtlid", "0")
+                                                        <input type="hidden" id="editthisdata" value="0" />
+                                                        <label for="inputName">@EventPortal.hallno</label>
+                                                        @(Html.DevExtreme().SelectBox().ID("hallid")
+                                                            .DataSource(ViewBag.hallmaster)
+                                                            .DisplayExpr("name")
+                                                            .ValueExpr("id")
+                                                            .Placeholder("Select Hall").SearchEnabled(true))
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <div class="form-group">
+                                                        <label for="inputName">@EventPortal.zonename</label>
+                                                        @(Html.DevExtreme().TextBox().ID("zonename"))
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <div class="form-group">
+                                                        <label for="inputName">@EventPortal.zonearea</label>
+                                                        @(Html.DevExtreme().TextBox().ID("zonearea"))
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <div class="form-group">
+                                                        @Html.Hidden("dtlid", "0")
+                                                        <input type="hidden" id="editthisdata" value="0" />
+                                                        <label for="inputName">@EventPortal.zonemanager</label>
+                                                        @(Html.DevExtreme().SelectBox().ID("zonemanagerid")
+                                                            .DataSource(ViewBag.manager)
+                                                            .DisplayExpr("name")
+                                                            .ValueExpr("id")
+                                                            .Placeholder("Select Zone Manager").SearchEnabled(true))
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-auto">
+                                                    <div class="form-group">
+                                                        <label for="inputName">&nbsp;</label><br>
+                                                        <button type="button" class="btn btn-info btn-sm" id="btnadd" onclick="AddChildData()">
+                                                            ADD
+                                                        </button>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="table-responsive" id="tbldv2">
+                                                    <table class="table table-striped" id="ItemDatatable">
+                                                        <thead class="theadclr">
+                                                            <tr>
+                                                                <th style="display:none"></th>
+                                                                <th style="display:none"></th>
+                                                                <th style="display:none"></th>
+                                                                <th>@EventPortal.hallno</th>
+                                                                <th>@EventPortal.zonename</th>
+                                                                <th>@EventPortal.zonearea</th>
+                                                                <th>@EventPortal.zonemanager</th>
+                                                                <th></th>
+                                                                <th></th>
+
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <input type="hidden" id="editthisdata" value="0" />
+                                                            @if (Model.halldtl != null)
+                                                            {
+                                                                int cnt = 1;
+                                                                @foreach (var item in Model.halldtl)
+                                                                {
+                                                                    <tr id="tr_@cnt">
+                                                                        <td style="display:none">@item.dtlid</td>
+                                                                        <td style="display:none">@item.hallid</td>
+                                                                        <td style="display:none">@item.zonemanagerid</td>
+                                                                        <td>@item.hallno</td>
+                                                                        <td>@item.zonename</td>
+                                                                        <td>@item.zonearea</td>
+                                                                        <td>@item.zonemanager</td>
+                                                                        <td style="width:10px;"><button type="button" onclick="ItemDisplay(this,@cnt);" class="btn btn -default" data-id="@cnt"><span class="fa fa-edit text-danger" /></button></td>
+                                                                        <td style="width:10px;"><button type="button" id="DeleteButton" class="btn btn -default"><span class="fa fa-trash text-danger" /></button></td>
+                                                                    </tr>
+                                                                    cnt++;
+                                                                }
+                                                            }
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-body">
+                    <div class="card">
+                        <div class="card card-info">
+                            <div class="card-header">
+                                <h3 class="card-title">Inventory Item`s Entry</h3>
+                            </div>
+                        </div>
+
+                        <div class="card-header">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="card">
+                                        <div class="card-body">
+
+                                            <div class="row">
+                                                <div class="col-md-3">
+                                                    <div class="form-group">
+                                                        @Html.Hidden("dtlid", "0")
+                                                        <input type="hidden" id="editthisdata" value="0" />
+                                                        <label for="inputName">@EventPortal.itemname</label>
+                                                        @(Html.DevExtreme().SelectBox().ID("itemid")
+                                                            .DataSource(ViewBag.invitem)
+                                                            .DisplayExpr("name")
+                                                            .ValueExpr("id")
+                                                            .Placeholder("Select Item").SearchEnabled(true))
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <div class="form-group">
+                                                        @Html.Hidden("dtlid", "0")
+                                                        <input type="hidden" id="editthisdata" value="0" />
+                                                        <label for="inputName">@EventPortal.agencyname</label>
+                                                        @(Html.DevExtreme().SelectBox().ID("agencyid")
+                                                            .DataSource(ViewBag.agency)
+                                                            .DisplayExpr("name")
+                                                            .ValueExpr("id")
+                                                            .Placeholder("Select Agency Name").SearchEnabled(true))
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <div class="form-group">
+                                                        <label for="inputName">@EventPortal.price</label>
+                                                        @(Html.DevExtreme().TextBox().ID("itemprice"))
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <div class="form-group">
+                                                        <label for="inputName">@EventPortal.availqty</label>
+                                                        @(Html.DevExtreme().TextBox().ID("availqty"))
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-auto">
+                                                    <div class="form-group">
+                                                        <label for="inputName">&nbsp;</label><br>
+                                                        <button type="button" class="btn btn-info btn-sm" id="btninvadd" onclick="InvAddChildData()">
+                                                            ADD
+                                                        </button>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="table-responsive" id="tbldv3">
+                                                    <table class="table table-striped" id="InvItemDatatable">
+                                                        <thead class="theadclr">
+                                                            <tr>
+                                                                <th style="display:none"></th>
+                                                                <th style="display:none"></th>
+                                                                <th style="display:none"></th>
+                                                                <th>@EventPortal.itemname</th>
+                                                                <th>@EventPortal.agencyname</th>
+                                                                <th>@EventPortal.price</th>
+                                                                <th>@EventPortal.availqty</th>
+                                                                <th></th>
+                                                                <th></th>
+
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <input type="hidden" id="editthisdata" value="0" />
+                                                            @if (Model.invdtl != null)
+                                                            {
+                                                                int cnt = 1;
+                                                                @foreach (var item in Model.invdtl)
+                                                                {
+                                                                    <tr id="tr_@cnt">
+                                                                        <td style="display:none">@item.dtlid</td>
+                                                                        <td style="display:none">@item.invid</td>
+                                                                        <td style="display:none">@item.agencyid</td>
+                                                                        <td>@item.itemname</td>
+                                                                        <td>@item.agencyname</td>
+                                                                        <td>@item.itemprice</td>
+                                                                        <td>@item.noofqty</td>
+                                                                        <td style="width:10px;"><button type="button" onclick="InvItemDisplay(this,@cnt);" class="btn btn -default" data-id="@cnt"><span class="fa fa-edit text-danger" /></button></td>
+                                                                        <td style="width:10px;"><button type="button" id="InvDeleteButton" class="btn btn -default"><span class="fa fa-trash text-danger" /></button></td>
+                                                                    </tr>
+                                                                    cnt++;
+                                                                }
+                                                            }
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="card-footer">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="float-right">
+
+                                @(Html.DevExtreme().Button().ID("btnsubmit").Text(EventPortal.btn_Save).Type(ButtonType.Success).UseSubmitBehavior(false))
+                                @(Html.DevExtreme().Button().ID("buttoncancel").Text(EventPortal.btn_Cancel).Type(ButtonType.Normal).UseSubmitBehavior(false).OnClick("onbtncancel"))
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        }
+   @*  </form> *@
+</section>
+@section Scripts {
+    <script src="~/js/C_Event.js"></script>
+}
+

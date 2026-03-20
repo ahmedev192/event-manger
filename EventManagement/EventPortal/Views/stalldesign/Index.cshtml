@@ -1,0 +1,266 @@
+@model Event.Core.Entities.DTO.stalldesignViewModel
+@using DevExtreme.AspNet.Mvc;
+@using Event.Core.Resources;
+@using Event.Core.Entities.enums;
+@using Newtonsoft.Json;
+
+@{
+    Layout = "_MasterDevLayout";
+}
+
+<style>
+    .inventory-item {
+        border: 1px solid #dee2e6;
+        border-radius: 6px;
+        padding: 10px;
+        margin-bottom: 10px;
+        background: #ffffff;
+        cursor: grab;
+        user-select: none;
+    }
+
+    .inventory-item:active {
+        cursor: grabbing;
+    }
+
+    #roomCanvas {
+        border: 1px solid #ccc;
+        background: #ffffff;
+    }
+
+    #preview3d {
+        border: 1px solid #ccc;
+        background: #ffffff;
+    }
+</style>
+
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row ">
+            <div class="col-sm-6">
+                <h1 class="m-0 text-dark">@EventPortal.stalldesign</h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item">@EventPortal.master</li>
+                    <li class="breadcrumb-item active">@EventPortal.stalldesign</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="content">
+    @using (Html.BeginForm(null, null, FormMethod.Post, new { name = "frm", id = "frm" }))
+    @using (Html.DevExtreme().ValidationGroup())
+    {
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            @Html.HiddenFor(m => m.bookingid)
+                            <label id="lbleventname" style="background:#ffffff; color: #087AEB; width:100%; font-weight: bold;font-family:Source Sans Pro; font-size:1.8rem;">@Model.eventname </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label id="lblclientname" style="background:#ffffff; color: #087AEB; width:100%; font-weight: bold;font-family:Source Sans Pro; font-size:1.4rem;">Client Name : @Model.clientname</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label id="lbltothall" style="background:#ffffff; color: #087AEB; width:100%; font-weight: normal;font-family:Source Sans Pro; font-size:1.2rem;">Hall No : @Model.hallno</label>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label id="lbltotstall" style="background:#ffffff; color: #087AEB; width:100%; font-weight: normal;font-family:Source Sans Pro; font-size:1.2rem;">Stall No : @Model.stallno</label>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label id="lblbookamt" style="background:#ffffff; color: #008B8B; width:100%; font-weight: normal;font-family:Source Sans Pro; font-size:1.2rem;">Booking Amount : @Model.bookingamt</label>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label id="lblrecamt" style="background:#ffffff; color: #087AEB; width:100%; font-weight: normal;font-family:Source Sans Pro; font-size:1.2rem;">Received Amount : @Model.receiptamt</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label id="lblpendamt" style="background:#ffffff; color: #8B0000; width:100%; font-weight: normal;font-family:Source Sans Pro; font-size:1.2rem;">Pending Amount : @Model.pendamt</label>
+                        </div>
+                    </div>
+                    <div class="col-md-9">
+                        <div class="form-group">
+                            <label style="background:#ffffff; color:#087AEB; width:100%; font-weight: normal;font-family:Source Sans Pro; font-size:1.1rem;">
+                                Room Size : @Model.roomWidthInches in (Width) × @Model.roomDepthInches in (Depth)
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="card">
+                <div class="card card-info">
+                    <div class="card-header">
+                        <h3 class="card-title">Room Design</h3>
+                    </div>
+                </div>
+
+                <div class="card-header">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-8">
+                                            <div class="row" style="margin-bottom:10px;">
+                                                <div class="col-md-12">
+                                                    <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                                                        <button type="button" class="btn btn-primary" onclick="roomDesignUndo()">Undo</button>
+                                                        <button type="button" class="btn btn-primary" onclick="roomDesignRedo()">Redo</button>
+                                                        <button type="button" class="btn btn-danger" onclick="roomDesignDeleteSelected()">Delete</button>
+                                                        <button type="button" class="btn btn-success" onclick="roomDesignSave()">Save</button>
+                                                        <button type="button" class="btn btn-secondary" onclick="roomDesignClear()">Clear</button>
+
+                                                        <div style="margin-left:auto; display:flex; gap:10px; align-items:center;">
+                                                            <span style="font-weight:600;">Grid (inches)</span>
+                                                            <input id="gridInchesInput" class="form-control" style="width:110px;" type="number" min="1" step="1" value="@Model.gridInches" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <canvas id="roomCanvas"></canvas>
+
+                                            <div style="margin-top:10px;">
+                                                <label id="selectedItemLabel" style="background:#ffffff; color:#222; font-weight:normal;font-family:Source Sans Pro;">
+                                                    Drag items from the right panel into the room.
+                                                </label>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <h5 style="font-weight:700;">Active Inventory</h5>
+                                            <div id="inventoryPanel">
+                                                @if (Model.inventoryItems != null && Model.inventoryItems.Count > 0)
+                                                {
+                                                    foreach (var item in Model.inventoryItems)
+                                                    {
+                                                        <div class="inventory-item"
+                                                             draggable="true"
+                                                             ondragstart="onInventoryDragStart(event)"
+                                                             data-inventory-id="@item.inventoryId"
+                                                             data-itemcode="@item.itemcode"
+                                                             data-itemname="@item.itemname"
+                                                             data-width-inches="@item.widthInches"
+                                                             data-depth-inches="@item.depthInches">
+                                                            <div style="font-weight:700;">@item.itemname</div>
+                                                            <div style="color:#555;">@item.itemcode</div>
+                                                            <div style="color:#555;">@item.widthInches in (W) × @item.depthInches in (D)</div>
+                                                        </div>
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    <div class="text-muted">No active inventory found.</div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row" style="margin-top:20px;">
+                                        <div class="col-md-12">
+                                            <h5 style="font-weight:700;">3D Preview (Lightweight)</h5>
+                                            <canvas id="preview3d" width="900" height="350"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <script>
+        window.stallRoomDesign = {
+            bookingId: '@Model.bookingid',
+            roomWidthInches: @Model.roomWidthInches,
+            roomDepthInches: @Model.roomDepthInches,
+            gridInches: @Model.gridInches,
+            inventoryItems: @Html.Raw(JsonConvert.SerializeObject(Model.inventoryItems ?? new List<Event.Core.Entities.DTO.roomdesigninventoryitemDTO>())),
+            savedLayoutJson: @Html.Raw(JsonConvert.SerializeObject(Model.jsonLayout ?? "" )),
+            // Avoid hardcoding absolute URLs (breaks under virtual dirs / reverse proxies).
+            saveLayoutUrl: '@Url.Action("SaveLayout", "stalldesign")'
+        };
+    </script>
+
+
+@section Scripts {
+    <script src="~/js/stalldesign/roomdesign-editor.js"></script>
+    <script>
+        // Debug helper for this page:
+        // 1) Inspect whether a literal "}" is being rendered as plain text.
+        // 2) Provide quick visibility into initial server-injected values.
+        (function () {
+            var debug = (new URLSearchParams(window.location.search)).get('debug') === '1';
+            if (!debug) return;
+
+            function scan(label) {
+                try {
+                    var root = document.querySelector('.content-wrapper') || document.body;
+                    console.log('[stalldesign:debug] scan:', label, 'content-wrapper/root found:', !!root);
+
+                    // Log the text nodes that contain "}" (limit output to avoid flooding the console).
+                    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+                    var node;
+                    var matches = [];
+                    while (node = walker.nextNode()) {
+                        var v = node.nodeValue;
+                        if (v && v.includes('}')) {
+                            var parent = node.parentElement;
+                            matches.push({
+                                text: v,
+                                parentTag: parent ? parent.tagName : null,
+                                parentId: parent ? parent.id : null,
+                                parentClass: parent ? parent.className : null,
+                                parentSnippet: parent ? parent.outerHTML.slice(0, 220) : null
+                            });
+                            if (matches.length >= 25) break;
+                        }
+                    }
+                    console.log('[stalldesign:debug] text nodes containing "}" (first 25):', matches);
+
+                    if (window.stallRoomDesign) {
+                        console.log('[stalldesign:debug] window.stallRoomDesign keys:', Object.keys(window.stallRoomDesign));
+                        if (label === 'initial') {
+                            console.log('[stalldesign:debug] window.stallRoomDesign full:', window.stallRoomDesign);
+                        }
+                    }
+                } catch (e) {
+                    console.error('[stalldesign:debug] scan failed (' + label + '):', e);
+                }
+            }
+
+            scan('initial');
+            setTimeout(function () { scan('t=500ms'); }, 500);
+            setTimeout(function () { scan('t=2000ms'); }, 2000);
+        })();
+    </script>
+}

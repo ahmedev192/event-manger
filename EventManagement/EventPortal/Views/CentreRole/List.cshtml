@@ -1,0 +1,97 @@
+﻿@*Role*@
+@{ Layout = "_CentreDevLayout"; }
+@using Relox.Core.Resources;
+<!-- Content Header (Page header) -->
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row ">
+            <div class="col-sm-6">
+                <h1 class="m-0 text-dark">@CentrePortal.form_rolemaster</h1>
+            </div><!-- /.col -->
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item">Administrator</li>
+                    <li class="breadcrumb-item active">Role Master</li>
+                </ol>
+            </div><!-- /.col -->
+        </div><!-- /.row -->
+    </div><!-- /.container-fluid -->
+</div>
+<!-- /.content-header -->
+<!-- Main content -->
+<section class="content">
+
+    <!-- Default box -->
+    <div class="card mb-5">
+        <div class="card-header">
+            <div class="card-tools">
+                <div class="btn-group mr-1">
+                    <button type="button" class="btn btn-info">Export</button>
+                    <button type="button" class="btn btn-info dropdown-toggle dropdown-icon" data-toggle="dropdown">
+                        <span class="sr-only">Toggle Dropdown</span>
+                        <div class="dropdown-menu" role="menu">
+                            <a class="dropdown-item">CSV</a>
+                            <a class="dropdown-item">PDF</a>
+                        </div>
+                    </button>
+                </div>
+                <a asp-controller="CentreRole" asp-action="Index" class="btn btn-info float-right Addbtn">@CentrePortal.btn_add </a>
+            </div>
+        </div>
+
+        <!-- </div> -->
+        <div class="card-body p-0 table-responsive">
+            @(Html.DevExtreme().DataGrid<Relox.Core.Entities.CentrePortal.DTO.m_roleDTO>()
+            .ID("grid-container")
+            .ShowBorders(true)
+            .DataSource(d => d.Mvc().Controller("CentreRole").LoadAction("Get").UpdateAction("Put").InsertAction("Post").DeleteAction("Delete").Key("roleid"))
+            .Selection(s => s.Mode(SelectionMode.Multiple))
+            .Paging(p => p.PageSize(10))
+            .FilterRow(f => f.Visible(true))
+            .Editing(editing =>
+            {
+                editing.Mode(GridEditMode.Row);
+                editing.AllowDeleting(true);
+                editing.AllowUpdating(true);
+            })
+            .Columns(columns => {
+                columns.AddFor(m => m.roleid).Visible(false);
+                columns.AddFor(m => m.rolecode).Width(180);
+                columns.AddFor(m => m.rolename);
+                columns.AddFor(m => m.status);
+            })
+                .OnEditingStart(@<text> function(e) { logEvent("EditingStart"); } </text>)
+                .OnRowInserting(@<text> function(e) { logEvent("RowInserting"); } </text>)
+                .OnRowInserted(@<text> function(e) { logEvent("RowInserted"); } </text>)
+                .OnRowUpdating(@<text> function(e) { logEvent("RowUpdating"); } </text>)
+                .OnRowUpdated(@<text> function(e) { logEvent("RowUpdated"); } </text>)
+                .OnRowRemoving(@<text> function(e) { logEvent("RowRemoving"); } </text>)
+                .OnRowRemoved(@<text> function(e) { logEvent("RowRemoved"); } </text>)
+                .OnSaving(@<text> function(e) { logEvent("Saving"); } </text>)
+                .OnSaved(@<text> function(e) { logEvent("Saved"); } </text>)
+                .OnEditCanceling(@<text> function(e) { logEvent("EditCanceling"); } </text>)
+                .OnEditCanceled(@<text> function(e) { logEvent("EditCanceled"); } </text>)
+             )
+        </div>
+        <!-- /.card-body -->
+    </div>
+
+
+</section>
+<!-- /.content -->
+<script>
+    function addButtonClicked(e) {
+        alert("edit")
+    }
+    function logEvent(eventName) {
+        //var logList = $("#events ul"),
+        //    newItem = $("<li>", { text: eventName });
+
+        //logList.prepend(newItem);
+    }
+
+    function onClearClick() {
+        // $("#events ul").empty();
+    }
+</script>

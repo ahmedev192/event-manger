@@ -1,0 +1,114 @@
+﻿@*Role*@
+@{
+	Layout = "_MasterDevLayout";
+}
+@using Event.Core.Resources;
+
+@model IEnumerable<Event.Core.Entities.DTO.clientmasterlist>
+<!-- Content Header (Page header) -->
+<div class="content-header">
+	<div class="container-fluid">
+		<div class="row ">
+			<div class="col-sm-6">
+				<h1 class="m-0 text-dark">@EventPortal.form_clientmaster</h1>
+			</div><!-- /.col -->
+			<div class="col-sm-6">
+				<ol class="breadcrumb float-sm-right">
+					<li class="breadcrumb-item">@EventPortal.Home</li>
+					<li class="breadcrumb-item active">@EventPortal.form_clientmaster</li>
+				</ol>
+			</div><!-- /.col -->
+		</div><!-- /.row -->
+	</div><!-- /.container-fluid -->
+</div>
+<!-- /.content-header -->
+<!-- Main content -->
+<section class="content">
+	<!-- Default box -->
+	<div class="card mb-5">
+		<div class="card-header">
+			<div class="card-title">
+			</div>
+			<div class="card-tools">
+
+				<a asp-action="Index" asp-controller="clientmaster" class="btn btn-info float-right Addbtn" id="btnNew">@EventPortal.btn_add</a>
+			</div>
+		</div>
+
+		<div class="col-md-12">
+			<div class="panel-content marginTopContent">
+				<div class="row">
+					<div id="MyDiv" class="modal-body col-md-12 col-sm-12 col-xs-12">
+						<div class="card-body table-responsive p-0" role="grid">
+							<table id="datatable" width="99%" class="table table-striped table-hover">
+								<thead class="theadclr">
+									<tr>
+										<th style="display:none;"></th>
+										<th>@EventPortal.code</th>
+										<th>@EventPortal.clientname</th>
+										<th>@EventPortal.cityname</th>
+										<th>@EventPortal.statename</th>
+										<th>@EventPortal.ownername</th>
+										<th>@EventPortal.ownermobile</th>
+										<th>@EventPortal.executivename</th>
+										<th>@EventPortal.executiveno</th>
+										<th>@EventPortal.emailid</th>
+										<th>@EventPortal.website</th>
+										<th id="colEdit"></th>
+										<th id="colDelete"></th>
+									</tr>
+								</thead>
+								<tbody>
+									@foreach (var item in Model)
+									{
+										<tr>
+											<td style="display:none;">@item.clientid</td>
+											<td>@item.clientcode</td>
+											<td>@item.clientname</td>
+											<td>@item.cityname</td>
+											<td>@item.statename</td>
+											<td>@item.contactperson</td>
+											<td>@item.contactno</td>
+											<td>@item.executivename</td>
+											<td>@item.executiveno</td>
+											<td>@item.emailid</td>
+											<td>@item.website</td>
+											<td id="colEdit">
+												<i class="fa fa-edit" style="font-size:15px;cursor:pointer;color:green" title="Edit Entry" onclick="OnEdit('@item.clientid')"></i>
+											</td>
+											<td id="colDelete">
+												<i class="fas fa-trash-alt" style="font-size:15px;cursor:pointer;color:red" title="Delete Entry" onclick="OnDelete('@item.clientid')"></i>
+											</td>
+										</tr>
+									}
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	</div>
+</section>
+
+<style>
+	table {
+		border-collapse: collapse;
+		width: 100%;
+	}
+
+	th, td {
+		text-align: left;
+		padding: 8px;
+	}
+
+	tr:nth-child(even) {
+		background-color: #D0FDFF;
+	}
+</style>
+
+@section Scripts {
+	<script src="~/js/C_clientmaster_List.js"></script>
+}
+

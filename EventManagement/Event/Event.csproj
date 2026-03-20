@@ -1,0 +1,81 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<UserSecretsId>51751136-5f11-4311-9dae-b43e4e9930b6</UserSecretsId>
+		<PackageId>Event Management</PackageId>
+		<Authors>Event Management</Authors>
+		<Product>Event Management</Product>
+		<Company>Vastness Technology Pvt. Ltd.</Company>
+		<RunAnalyzersDuringLiveAnalysis>False</RunAnalyzersDuringLiveAnalysis>
+		<ErrorOnDuplicatePublishOutputFiles>false</ErrorOnDuplicatePublishOutputFiles>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <Content Remove="wwwroot\js\L_CenHosp.js" />
+	  <Content Remove="wwwroot\js\L_CenHosp_List.js" />
+	  <Content Remove="wwwroot\js\L_ChangePassword.js" />
+	  <Content Remove="wwwroot\js\L_City.js" />
+	  <Content Remove="wwwroot\js\L_City_List.js" />
+	  <Content Remove="wwwroot\js\L_Country.js" />
+	  <Content Remove="wwwroot\js\L_Country_List.js" />
+	  <Content Remove="wwwroot\js\L_Department.js" />
+	  <Content Remove="wwwroot\js\L_Department_List.js" />
+	  <Content Remove="wwwroot\js\L_Designation.js" />
+	  <Content Remove="wwwroot\js\L_Designation_List.js" />
+	  <Content Remove="wwwroot\js\L_Reference.js" />
+	  <Content Remove="wwwroot\js\L_Reference_List.js" />
+	  <Content Remove="wwwroot\js\L_Rights.js" />
+	  <Content Remove="wwwroot\js\L_Role.js" />
+	  <Content Remove="wwwroot\js\L_Role_List.js" />
+	  <Content Remove="wwwroot\js\L_Speciality.js" />
+	  <Content Remove="wwwroot\js\L_Speciality_List.js" />
+	  <Content Remove="wwwroot\js\L_StaffMaster.js" />
+	  <Content Remove="wwwroot\js\L_StaffMaster_List.js" />
+	  <Content Remove="wwwroot\js\L_State.js" />
+	  <Content Remove="wwwroot\js\L_State_List.js" />
+	  <Content Remove="wwwroot\js\L_User.js" />
+	  <Content Remove="wwwroot\js\L_User_List.js" />
+	  <Content Remove="wwwroot\js\L_WorkType.js" />
+	  <Content Remove="wwwroot\js\L_WorkType_List.js" />
+	  <Content Remove="wwwroot\js\R_CenHosp.js" />
+	  <Content Remove="wwwroot\js\R_CenHosp_List.js" />
+	  <Content Remove="wwwroot\js\R_ChangePassword.js" />
+	  <Content Remove="wwwroot\js\R_City.js" />
+	  <Content Remove="wwwroot\js\R_City_List.js" />
+	  <Content Remove="wwwroot\js\R_Country.js" />
+	  <Content Remove="wwwroot\js\R_Country_List.js" />
+	  <Content Remove="wwwroot\js\R_Department.js" />
+	  <Content Remove="wwwroot\js\R_Department_List.js" />
+	  <Content Remove="wwwroot\js\R_Designation.js" />
+	  <Content Remove="wwwroot\js\R_Designation_List.js" />
+	  <Content Remove="wwwroot\js\R_Login.js" />
+	  <Content Remove="wwwroot\js\R_Reference.js" />
+	  <Content Remove="wwwroot\js\R_Reference_List.js" />
+	  <Content Remove="wwwroot\js\R_Rights.js" />
+	  <Content Remove="wwwroot\js\R_Role.js" />
+	  <Content Remove="wwwroot\js\R_Role_List.js" />
+	  <Content Remove="wwwroot\js\R_Speciality.js" />
+	  <Content Remove="wwwroot\js\R_Speciality_List.js" />
+	  <Content Remove="wwwroot\js\R_StaffMaster.js" />
+	  <Content Remove="wwwroot\js\R_StaffMaster_List.js" />
+	  <Content Remove="wwwroot\js\R_State.js" />
+	  <Content Remove="wwwroot\js\R_State_List.js" />
+	  <Content Remove="wwwroot\js\R_User.js" />
+	  <Content Remove="wwwroot\js\R_User_List.js" />
+	  <Content Remove="wwwroot\js\R_WorkType.js" />
+	  <Content Remove="wwwroot\js\R_WorkType_List.js" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <_WebToolingArtifacts Remove="Properties\PublishProfiles\LabPortal.pubxml" />
+	  <_WebToolingArtifacts Remove="Properties\PublishProfiles\PharmaPortal.pubxml" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\Event.Core\Event.Core.csproj" />
+	  <ProjectReference Include="..\Event.Infrastructure\Event.Infrastructure.csproj" />
+	  <ProjectReference Include="..\EventPortal\EventPortal.csproj" />
+	</ItemGroup>
+
+</Project>

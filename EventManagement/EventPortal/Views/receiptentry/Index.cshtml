@@ -1,0 +1,325 @@
+﻿@model Event.Core.Entities.DTO.receiptentryDTO;
+@using DevExtreme.AspNet.Mvc;
+@using Event.Core.Resources;
+@using Event.Core.Entities.enums;
+
+@{
+    Layout = "_MasterDevLayout";
+}
+
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row ">
+            <div class="col-sm-6">
+                <h1 class="m-0 text-dark">@EventPortal.form_receiptentry</h1>
+            </div><!-- /.col -->
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item">@EventPortal.master</li>
+                    <li class="breadcrumb-item active">@EventPortal.form_receiptentry</li>
+                </ol>
+            </div><!-- /.col -->
+        </div><!-- /.row -->
+    </div><!-- /.container-fluid -->
+</div>
+<section class="content">
+    <div class="card mb-5">
+        @using (Html.BeginForm(null, null, FormMethod.Post, new { name = "frm", id = "frm" }))
+        @using (Html.DevExtreme().ValidationGroup())
+        {
+
+            <div class="card-body">
+                @Html.AntiForgeryToken()
+
+                <div class="card-body">
+                    <div class="card">
+                        <div class="card card-info">
+                            <div class="card-header">
+                                @*  <h3 class="card-title">Patient Details</h3> *@
+                            </div>
+                        </div>
+
+                        <div class="card-header">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-md-2" style="margin-top:15px">
+                                                    <div class="form-group">
+                                                        @(Html.DevExtreme().Button().ID("btnSelectPatient").ElementAttr("class", "btn-info mr-2").Height("40").Text(EventPortal.btn_selectclient).OnClick("showClientPopup").UseSubmitBehavior(false))
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Default box -->
+                <div class="card">
+
+
+                    <div class="card-body">
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    @Html.HiddenFor(m => m.receiptid)
+                                    @Html.HiddenFor(m => m.bookingid)
+                                    @Html.HiddenFor(m => m.clientid)
+                                    @Html.HiddenFor(m => m.eventid)
+                                    @Html.HiddenFor(m => m.stallid)
+                                    @Html.Label(EventPortal.code)
+                                    @Html.DevExtreme().TextBoxFor(m => m.receiptcode).ID("receiptcode").Disabled(true)
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    @Html.Label(EventPortal.receiptdate)
+                                    @Html.DevExtreme().DateBoxFor(m => m.receiptdate).Type(DateBoxType.Date).DisplayFormat("dd-MM-yyyy").ID("receiptdate")
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    @Html.Label(EventPortal.receipttime)
+                                    @Html.DevExtreme().DateBoxFor(m => m.receipttime).Type(DateBoxType.Time).DisplayFormat("HH:mm").ID("receipttime")
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    @Html.Label(EventPortal.bookingcode)
+                                    @Html.DevExtreme().TextBox().ID("bookingcode").Disabled(true)
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    @Html.Label(EventPortal.clientname)
+                                    @Html.DevExtreme().TextBox().ID("clientname").Disabled(true)
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    @Html.Label(EventPortal.contactperson)
+                                    @Html.DevExtreme().TextBox().ID("contactperson").Disabled(true)
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    @Html.Label(EventPortal.cityname)
+                                    @Html.DevExtreme().TextBox().ID("cityname").Disabled(true)
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    @Html.Label(EventPortal.eventname)
+                                    @Html.DevExtreme().TextBox().ID("eventname").Disabled(true)
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    @Html.Label(EventPortal.hallno)
+                                    @Html.DevExtreme().TextBox().ID("hallno").Disabled(true)
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    @Html.Label(EventPortal.sectionname)
+                                    @Html.DevExtreme().TextBox().ID("sectionname").Disabled(true)
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    @Html.Label(EventPortal.stallno)
+                                    @Html.DevExtreme().TextBox().ID("stallno").Disabled(true)
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    @Html.Label(EventPortal.bookingamt)
+                                    @Html.DevExtreme().TextBox().ID("bookingamt").Disabled(true).ElementAttr("class", "textrightalign")
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    @Html.Label(EventPortal.pendingamt)
+                                    @Html.DevExtreme().TextBox().ID("pendamt").Disabled(true).ElementAttr("class", "textrightalign")
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card card-info">
+                        <div class="card-header">
+                            <h3 class="card-title">Payment Detail</h3>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    @Html.Label(EventPortal.paymentmode)
+                                    @(Html.DevExtreme().SelectBoxFor(m => m.paymentmode).ID("paymentmode").OnValueChanged("onpaymentmodechange")
+                                        .DataSource(ViewBag.paymentmode)
+                                        .DisplayExpr("name")
+                                        .ValueExpr("name")
+                                        .Placeholder("Select Payment Mode").SearchEnabled(true))
+                                </div>
+                            </div>
+                             <div class="col-md-3">
+                                <div class="form-group">
+                                    @Html.Label(EventPortal.remarks)
+                                    @Html.DevExtreme().TextAreaFor(m => m.remarks).Height(75).ID("remarks")
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    &nbsp;
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    @Html.Label(EventPortal.receiptamount)
+                                    @Html.DevExtreme().TextBoxFor(m => m.receiptamt).ID("receiptamt").ElementAttr("class", "textrightalign")
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card" id="divtransaction">
+                            <!-- card -->
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            @Html.Label(EventPortal.transacitonno)
+                                            @Html.DevExtreme().TextBoxFor(m => m.transacitonno).ID("transacitonno")
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            @Html.Label(EventPortal.transactiondate)
+                                            @Html.DevExtreme().DateBoxFor(m => m.transactiondate).DisplayFormat("dd-MM-yyyy").ID("transactiondate")
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            @Html.Label(EventPortal.bankname)
+                                            @Html.DevExtreme().TextBoxFor(m => m.bankname).ID("bankname")
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--/ card body -->
+                        </div>
+                        <!--/ card -->
+                    </div>
+                </div>
+
+
+                <div class="card-footer">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="float-right">
+
+                                @(Html.DevExtreme().Button().ID("btnsubmit").Text(EventPortal.btn_Save).Type(ButtonType.Success).UseSubmitBehavior(false))
+                                @(Html.DevExtreme().Button().ID("buttoncancel").Text(EventPortal.btn_Cancel).Type(ButtonType.Normal).UseSubmitBehavior(false).OnClick("onbtncancel"))
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+        }
+    </div>
+</section>
+
+
+@(Html.DevExtreme().Popup()
+        .ID("patient-popup")
+        .Width(1150)
+        .Height(750)
+        .Container(".dx-viewport")
+        .ShowTitle(true)
+        .DragEnabled(false)
+        .CloseOnOutsideClick(false)
+        .ShowCloseButton(true)
+        .ToolbarItems(barItems =>
+        {
+            barItems.Add()
+            .Toolbar(Toolbar.Bottom)
+            .Location(ToolbarItemLocation.Before);
+            barItems.Add()
+            .Toolbar(Toolbar.Bottom)
+            .Location(ToolbarItemLocation.After)
+            .Widget(widget => widget.Button()
+            .Text(EventPortal.btn_select).ElementAttr("class", "btn-secondary")
+            .OnClick("hidePatientPopupInfo")
+            );
+        }))
+
+@using (Html.DevExtreme().NamedTemplate("patient-template"))
+{
+    <div class="row">
+        <div class="col-md-12">
+            <div class="panel-content marginTopContent">
+
+                <div class="row">
+                    <div id="MyDiv" class="modal-body col-md-12 col-sm-12 col-xs-12">
+                        <div class="card-body table-responsive p-0" role="grid">
+                            <table id="patientdatatable" width="90%" class="table table-hover">
+                                <thead class="theadclr">
+                                    <tr>
+                                        <th style="display:none"></th>
+                                        <th></th>
+                                        <th>@EventPortal.bookingdate </th>
+                                        <th>@EventPortal.code</th>
+                                        <th>@EventPortal.clientname</th>
+                                        <th>@EventPortal.eventname</th>
+                                        <th>@EventPortal.bookingamt</th>
+                                        <th>@EventPortal.receiptamount</th>
+                                        <th>@EventPortal.pendingamt</th>
+                                        <th style="display:none"></th>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+}
+
+
+<style>
+    .textrightalign input[type=text] {
+        text-align: right;
+    }
+</style>
+
+@section Scripts {
+    <script src="~/js/C_receiptentry.js"></script>
+}
+

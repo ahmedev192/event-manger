@@ -1,0 +1,65 @@
+﻿@model Event.Core.Entities.DTO.usergroupmasterDTO;
+@using DevExtreme.AspNet.Mvc;
+@using Event.Core.Resources;
+@using Event.Core.Entities.enums;
+
+@{
+    Layout = "_MasterDevLayout";
+}
+
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row ">
+            <div class="col-sm-6">
+                <h1 class="m-0 text-dark">@EventPortal.form_groupmaster</h1>
+            </div><!-- /.col -->
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item">@EventPortal.administrator</li>
+                    <li class="breadcrumb-item active">@EventPortal.form_groupmaster</li>
+                </ol>
+            </div><!-- /.col -->
+        </div><!-- /.row -->
+    </div><!-- /.container-fluid -->
+</div>
+<section class="content">
+    <form method="post" data-ajax="true" data-ajax-url="/CenRole" data-ajax-method="Index" data-ajax-failure="onFailed" data-ajax-success="onSuccess">
+        @using (Html.DevExtreme().ValidationGroup())
+        {<!-- Default box -->
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                @Html.HiddenFor(m => m.groupid)
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                @Html.Label(EventPortal.groupname)
+                                @Html.DevExtreme().TextBoxFor(m => m.groupname)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="float-right">
+                                
+                                @(Html.DevExtreme().Button().ID("btnsubmit").Text(EventPortal.btn_Save).Type(ButtonType.Success).UseSubmitBehavior(true))
+                                @(Html.DevExtreme().Button().ID("buttoncancel").Text(EventPortal.btn_Cancel).Type(ButtonType.Normal).UseSubmitBehavior(false).OnClick("onbtncancel"))
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </form>
+</section>
+@section Scripts{
+    <script src="~/js/C_Role.js"></script>
+}
+

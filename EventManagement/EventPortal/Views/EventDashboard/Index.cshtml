@@ -1,0 +1,274 @@
+﻿@model Event.Core.Entities.DTO.eventmasterdtl;
+@using DevExtreme.AspNet.Mvc;
+@using Event.Core.Resources;
+@using Event.Core.Entities.enums;
+
+@{
+    Layout = "_MasterDevLayout";
+}
+
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row ">
+            <div class="col-sm-6">
+                <h1 class="m-0 text-dark">@EventPortal.form_eventdashboard</h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item">@EventPortal.master</li>
+                    <li class="breadcrumb-item active">@EventPortal.form_eventdashboard</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<section class="content">
+
+    @using (Html.BeginForm(null, null, FormMethod.Post, new { name = "frm", id = "frm" }))
+    @using (Html.DevExtreme().ValidationGroup())
+    {
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-1">
+                        <div class="form-group">
+                            @Html.Label(EventPortal.eventname)
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            @(Html.DevExtreme().SelectBoxFor(m => m.eventid)
+                                .DataSource(ViewBag.eventmaster)
+                                .DisplayExpr("name")
+                                .ValueExpr("id")
+                                .ID("eventid")
+                                .Placeholder("Select Event").SearchEnabled(true))
+                        </div>
+                    </div>
+                    <div class="col-md-1.5">
+                        <div class="form-group">
+                            <button type="button" id="btnsubmit" class="btn btn-primary" onclick="BindEventData()"><i class="fa fa-search" aria-hidden="true"></i>&nbsp; Search Result</button>
+                        </div>
+                    </div>
+                    <div class="col-md-1">
+                        <div class="form-group">
+                            @(Html.DevExtreme().Button().ID("buttonclear").Text(EventPortal.btn_clear).Type(ButtonType.Danger).UseSubmitBehavior(false).OnClick("onbtnclear"))
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label id="lbleventname" style="background:#ffffff; color: #087AEB; width:100%; font-weight: bold;font-family:Source Sans Pro; font-size:1.8rem;"><br /><br /><br />&nbsp;</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label id="lbleventaddr" style="background:#ffffff; color: #000; width:100%; font-weight: normal;font-family:Source Sans Pro; font-size:1.2rem;"><br /><br /><br />&nbsp;</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label id="lbltothall" style="background:#ffffff; color: #087AEB; width:100%; font-weight: normal;font-family:Source Sans Pro; font-size:1.2rem;"><br /><br /><br />&nbsp;</label>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label id="lbltotstall" style="background:#ffffff; color: #087AEB; width:100%; font-weight: normal;font-family:Source Sans Pro; font-size:1.2rem;"><br /><br /><br />&nbsp;</label>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label id="lblstallbook" style="background:#ffffff; color: #087AEB; width:100%; font-weight: normal;font-family:Source Sans Pro; font-size:1.2rem;"><br /><br /><br />&nbsp;</label>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label id="lblstallavail" style="background:#ffffff; color: #087AEB; width:100%; font-weight: normal;font-family:Source Sans Pro; font-size:1.2rem;"><br /><br /><br />&nbsp;</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label id="lblbookamt" style="background:#ffffff; color: #008B8B; width:100%; font-weight: normal;font-family:Source Sans Pro; font-size:1.2rem;"><br /><br /><br />&nbsp;</label>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label id="lblrecamt" style="background:#ffffff; color: #087AEB; width:100%; font-weight: normal;font-family:Source Sans Pro; font-size:1.2rem;"><br /><br /><br />&nbsp;</label>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label id="lblpendamt" style="background:#ffffff; color: #8B0000; width:100%; font-weight: normal;font-family:Source Sans Pro; font-size:1.2rem;"><br /><br /><br />&nbsp;</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="card">
+                <div class="card card-info">
+                    <div class="card-header">
+                        <h3 class="card-title">Hall Entry</h3>
+                    </div>
+                </div>
+
+
+                <div class="card-header">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="table-responsive" id="tbldv2">
+                                            <table class="table table-striped" id="ItemDatatable" style="width:99%">
+                                                <thead class="theadclr">
+                                                    <tr>
+                                                        <th style="display:none"></th>
+                                                        <th style="display:none"></th>
+                                                        <th style="display:none"></th>
+                                                        <th>@EventPortal.hallno</th>
+                                                        <th>@EventPortal.zonename</th>
+                                                        <th>@EventPortal.zonearea</th>
+                                                        <th>@EventPortal.zonemanager</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="card">
+                <div class="card card-info">
+                    <div class="card-header">
+                        <h3 class="card-title">Stall Entry</h3>
+                    </div>
+                </div> 
+
+                <div class="card-header">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="card">
+                                <div class="card-body">
+
+
+                                    <div class="row">
+                                        <div class="col-md-auto">
+                                            <div class="form-group">
+                                                @(Html.DevExtreme().Button().ID("buttonnewstall").Text(EventPortal.btn_addstall).Type(ButtonType.Default).UseSubmitBehavior(false).OnClick("onbtnnewstall"))
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="table-responsive" id="tbldv2">
+                                            <table class="table table-striped" id="SItemDatatable" style="width:99%">
+                                                <thead class="theadclr">
+                                                    <tr>
+                                                        <th style="display:none"></th>
+                                                        <th>@EventPortal.stallno</th>
+                                                        <th>@EventPortal.hallno</th>
+                                                        <th>@EventPortal.sectionname</th>
+                                                        <th>@EventPortal.stallsize</th>
+                                                        <th>@EventPortal.stalllayout</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card-body">
+            <div class="card">
+                <div class="card card-info">
+                    <div class="card-header">
+                        <h3 class="card-title">Stall Booking List</h3>
+                    </div>
+                </div>
+                <div class="card-header">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="card">
+                                <div class="card-body">
+
+
+                                    <div class="row">
+                                        <div class="col-md-auto">
+                                            <div class="form-group">
+                                                @(Html.DevExtreme().Button().ID("buttonnewstallbook").Text(EventPortal.btn_addstallbook).Type(ButtonType.Default).UseSubmitBehavior(false).OnClick("onbtnnewstallbook"))
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="table-responsive" id="tbldv2">
+                                            <table class="table table-striped" id="BItemDatatable" style="width:99%">
+                                                <thead class="theadclr">
+                                                    <tr>
+                                                        <th style="display:none"></th>
+                                                        <th>@EventPortal.code</th>
+                                                        <th>@EventPortal.bookingdate</th>
+                                                        <th>@EventPortal.clientname</th>
+                                                        <th>@EventPortal.contactperson</th>
+                                                        <th>@EventPortal.cityname</th>
+                                                        <th>@EventPortal.hallno</th>
+                                                        <th>@EventPortal.stallno</th>
+                                                        <th>@EventPortal.bookingamt</th>
+                                                        <th>@EventPortal.receiptamount</th>
+                                                        <th>@EventPortal.pendingamt</th>
+                                                        <th>@EventPortal.stalldesign</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    }
+</section>
+
+
+@section Scripts {
+    <script src="~/js/C_eventdashboard.js"></script>
+}
+

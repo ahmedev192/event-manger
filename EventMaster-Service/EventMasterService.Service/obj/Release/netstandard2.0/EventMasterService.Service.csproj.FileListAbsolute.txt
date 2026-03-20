@@ -1,0 +1,15 @@
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventMaster-Service\EventMasterService.Service\bin\Release\netstandard2.0\EventMasterService.Service.deps.json
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventMaster-Service\EventMasterService.Service\bin\Release\netstandard2.0\EventMasterService.Service.dll
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventMaster-Service\EventMasterService.Service\bin\Release\netstandard2.0\EventMasterService.Service.pdb
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventMaster-Service\EventMasterService.Service\bin\Release\netstandard2.0\EventMasterService.Application.dll
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventMaster-Service\EventMasterService.Service\bin\Release\netstandard2.0\EventMasterService.Core.dll
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventMaster-Service\EventMasterService.Service\bin\Release\netstandard2.0\EventMasterService.Application.pdb
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventMaster-Service\EventMasterService.Service\bin\Release\netstandard2.0\EventMasterService.Core.pdb
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventMaster-Service\EventMasterService.Service\obj\Release\netstandard2.0\EventMasterService.Service.csproj.AssemblyReference.cache
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventMaster-Service\EventMasterService.Service\obj\Release\netstandard2.0\EventMasterService.Service.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventMaster-Service\EventMasterService.Service\obj\Release\netstandard2.0\EventMasterService.Service.AssemblyInfoInputs.cache
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventMaster-Service\EventMasterService.Service\obj\Release\netstandard2.0\EventMasterService.Service.AssemblyInfo.cs
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventMaster-Service\EventMasterService.Service\obj\Release\netstandard2.0\EventMasterService.Service.csproj.CoreCompileInputs.cache
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventMaster-Service\EventMasterService.Service\obj\Release\netstandard2.0\EventMas.768C94D4.Up2Date
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventMaster-Service\EventMasterService.Service\obj\Release\netstandard2.0\EventMasterService.Service.dll
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventMaster-Service\EventMasterService.Service\obj\Release\netstandard2.0\EventMasterService.Service.pdb

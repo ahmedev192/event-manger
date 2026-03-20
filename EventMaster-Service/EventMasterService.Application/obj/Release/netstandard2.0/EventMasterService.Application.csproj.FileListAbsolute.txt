@@ -1,0 +1,13 @@
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventMaster-Service\EventMasterService.Application\bin\Release\netstandard2.0\EventMasterService.Application.deps.json
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventMaster-Service\EventMasterService.Application\bin\Release\netstandard2.0\EventMasterService.Application.dll
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventMaster-Service\EventMasterService.Application\bin\Release\netstandard2.0\EventMasterService.Application.pdb
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventMaster-Service\EventMasterService.Application\bin\Release\netstandard2.0\EventMasterService.Core.dll
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventMaster-Service\EventMasterService.Application\bin\Release\netstandard2.0\EventMasterService.Core.pdb
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventMaster-Service\EventMasterService.Application\obj\Release\netstandard2.0\EventMasterService.Application.csproj.AssemblyReference.cache
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventMaster-Service\EventMasterService.Application\obj\Release\netstandard2.0\EventMasterService.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventMaster-Service\EventMasterService.Application\obj\Release\netstandard2.0\EventMasterService.Application.AssemblyInfoInputs.cache
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventMaster-Service\EventMasterService.Application\obj\Release\netstandard2.0\EventMasterService.Application.AssemblyInfo.cs
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventMaster-Service\EventMasterService.Application\obj\Release\netstandard2.0\EventMasterService.Application.csproj.CoreCompileInputs.cache
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventMaster-Service\EventMasterService.Application\obj\Release\netstandard2.0\EventMas.58087D04.Up2Date
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventMaster-Service\EventMasterService.Application\obj\Release\netstandard2.0\EventMasterService.Application.dll
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventMaster-Service\EventMasterService.Application\obj\Release\netstandard2.0\EventMasterService.Application.pdb

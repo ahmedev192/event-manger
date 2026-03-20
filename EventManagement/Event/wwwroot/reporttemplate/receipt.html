@@ -1,0 +1,283 @@
+        <html>
+          <head>
+            <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+            <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+            <link href="https://fonts.googleapis.com/css?family=Libre Barcode 39" rel="stylesheet">
+            <title>#reporttitle#</title>
+            <style type="text/css">
+              body {
+                font-family: Times New Roman;
+                margin-left: #leftmargin#;
+                margin-top: #topmargin#;
+                margin-right: #rightmargin#;
+                margin-bottom: #bottommargin#;
+              }
+
+              .barcodefn {
+                font-family: "Libre Barcode 39";
+                font-size: 25px;
+              }
+
+              .top_hd {
+                font-family: Times New Roman;
+                color: #333;
+                font-size: 18px;
+                font-weight: bold;
+              }
+
+              .sub_nd {
+                font-family: Times New Roman;
+                color: #333;
+                font-size: 13px;
+                font-weight: normal;
+              }
+
+              .sub_hd {
+                font-family: Times New Roman;
+                color: #333;
+                font-size: 13px;
+                font-weight: bold;
+              }
+
+              .head_tx {
+                font-family: Times New Roman;
+                color: #333;
+                font-size: 17px;
+                font-weight: bold;
+              }
+
+              .main_tx {
+                font-family: Times New Roman;
+                color: #333;
+                font-size: 13px;
+              }
+
+              .main_tx_2 {
+                font-family: Times New Roman;
+                color: #333;
+                font-size: 9px;
+              }
+
+              .main_tx_1 {
+                font-family: Times New Roman;
+                color: #333;
+                font-size: 11px;
+              }
+
+              @media (min-width: 768px) {
+
+                body:not(.sidebar-mini-md) .content-wrapper,
+                body:not(.sidebar-mini-md) .main-footer,
+                body:not(.sidebar-mini-md) .main-header {
+                  transition: margin-left .3s ease-in-out;
+                  margin-left: 0px;
+                }
+              }
+
+              @media print {
+                table {
+                  page-break-inside: avoid;
+                }
+
+                @page {
+                  size: A4;
+                  /* DIN A4 standard, Europe */
+                  margin: 2mm;
+                }
+
+                table.grid_data,
+                table.grid_data td {
+                  border: 1px solid #e3e3e3;
+                  border-collapse: collapse;
+                }
+
+                table.grid_title,
+                table.grid_title td {
+                  border-collapse: collapse;
+                  border-top-width: 1px;
+                  border-bottom-width: 1px;
+                  border-top-style: dotted;
+                  border-bottom-style: dotted;
+                  border-top-color: #FFFFFF;
+                  border-bottom-color: #FFFFFF;
+                  < !-- background-color: #efefef;
+                  -->
+                }
+
+                table.grid_no,
+                table.grid_no td {
+                  border: 0px solid #FFFFFF;
+                  border-collapse: collapse;
+                }
+
+                .top_hd1 {
+                  font-family: Times New Roman;
+                  color: #333;
+                  font-size: 22px;
+                  font-weight: bold;
+                }
+
+                .main_tx1 {
+                  font-family: Times New Roman;
+                  color: #333;
+                  font-size: 13px;
+                }
+
+                .barcode_hd {
+                  font-family: Libre Barcode 39;
+                  font-size: 22px;
+                }
+
+                .main_tx1 {
+                  font-family: Times New Roman;
+                  color: #333;
+                  font-size: 14px;
+                }
+
+                .header_logo img,
+                .header_logo {
+                  width: 97%;
+                  margin: 0 auto;
+                  border: 0px solid !important;
+                }
+
+                table.grid,
+                table.grid td {
+                  border-collapse: collapse;
+                  border-top-width: 0px;
+                  border-bottom-width: 1px;
+                  border-top-style: solid;
+                  border-bottom-style: solid;
+                  border-top-color: #363636;
+                  border-bottom-color: #363636;
+                }
+            </style>
+          </head>
+          <body>
+            <table width="94%" height="98%" border="0" align="center" cellpadding="0" cellspacing="0">
+              <tr>
+                <td height="60" align="center" valign="middle">
+                  <table width="100%" border="0" align="center" cellpadding="0" cellspacing="0">
+                    <tr>
+                      <td width="100%" align="left">#LeftHeader#</td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td align="center" valign="top">
+                  <table width="95%" border="0" cellspacing="0" cellpadding="0" class="grid_no">
+                    <tr>
+                      <td height="45" align="center" valign="middle">
+                        <table width="100%" border="0" align="center" cellpadding="3" cellspacing="0" class="grid_no">
+                          <tr>
+                            <td width="50%" align="left" valign="middle" class="head_tx">#reporttitle#</td>
+                          </tr>
+                        </table>
+                        <hr>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td height="45" align="center" valign="middle">
+                        <table width="100%" border="0" align="center" cellpadding="1" cellspacing="0" class="grid_no">
+                          <tr>
+                            <td width="70%" height="25" align="right" valign="middle"></td>
+                            <td width="12%" align="left" valign="middle" class="sub_hd">Receipt No</td>
+                            <td width="1%" align="left" valign="middle" class="main_tx">:</td>
+                            <td width="17%" align="left" valign="middle" class="sub_nd">#recno#</td>
+                          </tr>
+                          <tr>
+                            <td width="70%" height="25" align="right" valign="middle"></td>
+                            <td width="12%" align="left" valign="middle" class="sub_hd">Receipt Date</td>
+                            <td width="1%" align="left" valign="middle" class="main_tx">:</td>
+                            <td width="17%" align="left" valign="middle" class="sub_nd">#recdate#</td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <table width="100%" class="grid">
+                          <tr>
+                            <td> &nbsp; </td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td height="45" align="center" valign="middle">
+                        <table width="100%" border="0" align="center" cellpadding="2" cellspacing="2" class="grid_no">
+                          <tr>
+                            <td>
+                              <table width="100%" border="0" align="center" cellpadding="2" cellspacing="2" class="grid_title">
+                                <tr class="sub_hd">
+                                  <td width="90%" height="25" align="left" class="sub_hd" valign="middle">Received with Thanks from : <span class="sub_nd"> #custname#</span>
+                                  </td>
+                                </tr>
+                                <tr class="sub_hd">
+                                  <td width="90%" height="25" align="left" class="sub_hd" valign="middle">the sum of Rupees <span class="sub_nd">#amtword# Rupees Only  </span></td>
+                                </tr>
+                                <tr class="sub_hd">
+                                  <td width="90%" height="25" align="left" class="sub_hd" valign="middle"> By #paymenttype# <span class="sub_nd"> #transdetails# </span> </td>
+                                </tr>
+                                <tr class="sub_hd">
+                                  <td width="90%" height="25" align="left" class="sub_hd" valign="middle">Payment Against <span class="sub_nd">#paymentfor# #paymentremarks# </span>
+                                  </td>
+                                </tr>
+                              </table>
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <table width="100%" class="grid">
+                          <tr>
+                            <td> &nbsp; </td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td height="20"></td>
+                    </tr>
+                    <tr>
+                      <td height="45" align="left" valign="middle">
+                        <table width="22%" border="1" align="left" cellpadding="0" cellspacing="0">
+                          <tr>
+                            <td height="60" align="left" valign="middle" class="sub_hd">Rs. #recamt#</td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align="center" valign="middle">
+                        <table width="22%" border="0" align="right" cellpadding="0" cellspacing="0">
+                          <tr>
+                            <td height="45" align="left" valign="middle" class="sub_hd">Sign & Stamp</td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td align="center" valign="middle"></td>
+              </tr>
+              <tr>
+                <td height="60" align="center" valign="middle">
+                  <table width="100%" border="0" align="center" cellpadding="0" cellspacing="0">
+                    <tr>
+                      <td width="100%" align="center">#FooterHeader#</td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+            <script>
+              window.print();
+            </script>
+          </body>
+        </html>

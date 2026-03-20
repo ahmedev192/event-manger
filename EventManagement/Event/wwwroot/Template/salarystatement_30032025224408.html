@@ -1,0 +1,245 @@
+              <html>
+                <head>
+                  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+                  <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+                  <link href="https://fonts.googleapis.com/css?family=Libre Barcode 39" rel="stylesheet">
+                  <title>SALARY BANK STATEMENT</title>
+                  <style type="text/css">
+                    body {
+                      font-family: Times New Roman;
+                      margin-left: 0.3mm;
+                      margin-top: 0.1mm;
+                      margin-right: 0mm;
+                      margin-bottom: 0.5mm;
+                    }
+
+                    .barcodefn {
+                      font-family: "Libre Barcode 39";
+                      font-size: 25px;
+                    }
+
+                    .top_hd {
+                      font-family: Times New Roman;
+                      color: #333;
+                      font-size: 18px;
+                      font-weight: bold;
+                    }
+
+                    .sub_nd {
+                      font-family: Times New Roman;
+                      color: #333;
+                      font-size: 13px;
+                      font-weight: normal;
+                    }
+
+                    .sub_nd11 {
+                      font-family: Times New Roman;
+                      color: #333;
+                      font-size: 10px;
+                      font-weight: normal;
+                    }
+
+                    .sub_hd11 {
+                      font-family: Times New Roman;
+                      color: #333;
+                      font-size: 10px;
+                      font-weight: bold;
+                    }
+
+                    .sub_hd {
+                      font-family: Times New Roman;
+                      color: #333;
+                      font-size: 13px;
+                      font-weight: bold;
+                    }
+
+                    .head_tx {
+                      font-family: Times New Roman;
+                      color: #333;
+                      font-size: 17px;
+                      font-weight: bold;
+                    }
+
+                    .main_tx {
+                      font-family: Times New Roman;
+                      color: #333;
+                      font-size: 13px;
+                    }
+
+                    .main_tx_2 {
+                      font-family: Times New Roman;
+                      color: #333;
+                      font-size: 9px;
+                    }
+
+                    .main_tx_1 {
+                      font-family: Times New Roman;
+                      color: #333;
+                      font-size: 11px;
+                    }
+
+                    @media (min-width: 768px) {
+
+                      body:not(.sidebar-mini-md) .content-wrapper,
+                      body:not(.sidebar-mini-md) .main-footer,
+                      body:not(.sidebar-mini-md) .main-header {
+                        transition: margin-left .3s ease-in-out;
+                        margin-left: 0px;
+                      }
+                    }
+
+                    @media print {
+                      table {
+                        page-break-inside: avoid;
+                      }
+
+                      @page {
+                        size: A4 landscape;
+                        /* DIN A4 standard, Europe */
+                        margin: 2mm;
+                      }
+
+                      table.grid,
+                      table.grid td {
+                        border-collapse: collapse;
+                        border-top-width: 0px;
+                        border-bottom-width: 1px;
+                        border-top-style: solid;
+                        border-bottom-style: solid;
+                        border-top-color: #363636;
+                        border-bottom-color: #363636;
+                      }
+
+                      table.grid_data,
+                      table.grid_data td {
+                        border: 1px solid #e3e3e3;
+                        border-collapse: collapse;
+                      }
+
+                      table.grid_title,
+                      table.grid_title td {
+                        border-collapse: collapse;
+                        border-top-width: 1px;
+                        border-bottom-width: 1px;
+                        border-top-style: dotted;
+                        border-bottom-style: dotted;
+                        border-top-color: #FFFFFF;
+                        border-bottom-color: #FFFFFF;
+                        < !-- background-color: #efefef;
+                        -->
+                      }
+
+                      table.grid_no,
+                      table.grid_no td {
+                        border: 0px solid #FFFFFF;
+                        border-collapse: collapse;
+                      }
+
+                      .top_hd1 {
+                        font-family: Times New Roman;
+                        color: #333;
+                        font-size: 22px;
+                        font-weight: bold;
+                      }
+
+                      .main_tx1 {
+                        font-family: Times New Roman;
+                        color: #333;
+                        font-size: 13px;
+                      }
+
+                      .barcode_hd {
+                        font-family: Libre Barcode 39;
+                        font-size: 22px;
+                      }
+
+                      .main_tx1 {
+                        font-family: Times New Roman;
+                        color: #333;
+                        font-size: 14px;
+                      }
+
+                      .header_logo img,
+                      .header_logo {
+                        width: 97%;
+                        margin: 0 auto;
+                        border: 0px solid !important;
+                      }
+                  </style>
+                </head>
+                <body>
+                  <table width="94%" height="96%" border="0" align="center" cellpadding="0" cellspacing="0">
+                    <tr>
+                      <td height="60" align="center" valign="middle">
+                        <table width="100%" border="0" align="center" cellpadding="0" cellspacing="0">
+                          <tr>
+                            <td width="100%" align="center"></td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align="center" valign="top">
+                        <table width="95%" border="0" cellspacing="0" cellpadding="0" class="grid_no">
+                          <tr>
+                            <td height="45" align="center" valign="middle">
+                              <table width="100%" border="0" align="center" cellpadding="3" cellspacing="0" class="grid_no">
+                                <tr>
+                                  <td width="100%" align="left" valign="middle" class="head_tx">SALARY BANK STATEMENT </td>
+                                </tr>
+                                <tr>
+                                  <td width="100%" align="left" valign="middle" class="head_tx">SALARY OF - February  -  2025</td>
+                                </tr>
+                              </table>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <table width="100%" class="grid">
+                                <tr>
+                                  <td> &nbsp; </td>
+                                </tr>
+                              </table>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td height="45" align="center" valign="middle">
+                              <table width="100%" border="1" align="center" cellpadding="2" cellspacing="2" class="grid_no">
+                                <tr height="25">
+                                  <td width="3%" align="left" valign="middle" class="sub_hd11">Sr.</td>
+                                  <td width="10%" align="left" valign="middle" class="sub_hd11">Employee Name</td>
+                                  <td width="6%" align="right" valign="middle" class="sub_hd11">Total Days</td>
+                                  <td width="6%" align="right" valign="middle" class="sub_hd11">Present Days</td>
+                                  <td width="6%" align="right" valign="middle" class="sub_hd11">Absent Days</td>
+                                  <td width="8%" align="right" valign="middle" class="sub_hd11">Total Salary</td>
+                                  <td width="6%" align="left" valign="middle" class="sub_hd11">ESIC No</td>
+                                  <td width="6%" align="left" valign="middle" class="sub_hd11">PF No</td>
+                                  <td width="8%" align="right" valign="middle" class="sub_hd11">ESIC Amount</td>
+                                  <td width="8%" align="right" valign="middle" class="sub_hd11">ESIC Employer</td>
+                                  <td width="8%" align="right" valign="middle" class="sub_hd11">PF Amount</td>
+                                  <td width="8%" align="right" valign="middle" class="sub_hd11">PF Employer</td>
+                                  <td width="8%" align="right" valign="middle" class="sub_hd11">P. Tax</td>
+                                  <td width="8%" align="right" valign="middle" class="sub_hd11">Net Payable</td>
+                                </tr>
+								</table>
+                            </td>
+                          </tr>
+						  <tr>
+                            <td>
+                              <table width="100%" class="grid">
+                                <tr>
+                                  <td> &nbsp; </td>
+                                </tr>
+                              </table>
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                    
+                  </table>
+                  <script>
+                    window.print();
+                  </script>
+                </body>
+              </html>

@@ -1,0 +1,17 @@
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Infrastructure\bin\Release\netstandard2.0\Event.Infrastructure.deps.json
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Infrastructure\bin\Release\netstandard2.0\Event.Infrastructure.dll
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Infrastructure\bin\Release\netstandard2.0\Event.Infrastructure.pdb
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Infrastructure\bin\Release\netstandard2.0\Event.Application.dll
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Infrastructure\bin\Release\netstandard2.0\Event.Core.dll
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Infrastructure\bin\Release\netstandard2.0\Event.Service.dll
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Infrastructure\bin\Release\netstandard2.0\Event.Application.pdb
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Infrastructure\bin\Release\netstandard2.0\Event.Service.pdb
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Infrastructure\bin\Release\netstandard2.0\Event.Core.pdb
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Infrastructure\obj\Release\netstandard2.0\Event.Infrastructure.csproj.AssemblyReference.cache
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Infrastructure\obj\Release\netstandard2.0\Event.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Infrastructure\obj\Release\netstandard2.0\Event.Infrastructure.AssemblyInfoInputs.cache
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Infrastructure\obj\Release\netstandard2.0\Event.Infrastructure.AssemblyInfo.cs
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Infrastructure\obj\Release\netstandard2.0\Event.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Infrastructure\obj\Release\netstandard2.0\Event.In.C4D122D3.Up2Date
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Infrastructure\obj\Release\netstandard2.0\Event.Infrastructure.dll
+C:\Users\Ahmed\Desktop\Eveny-Manager\EventManagement\Event.Infrastructure\obj\Release\netstandard2.0\Event.Infrastructure.pdb
