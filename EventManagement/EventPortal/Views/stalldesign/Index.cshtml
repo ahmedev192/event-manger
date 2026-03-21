@@ -23,6 +23,15 @@
         cursor: grabbing;
     }
 
+    .inventory-item.inventory-item-too-large {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    .inventory-item.inventory-item-too-large:active {
+        cursor: not-allowed;
+    }
+
     #roomCanvas {
         border: 1px solid #ccc;
         background: #ffffff;
@@ -132,7 +141,7 @@
                     <div class="col-md-9">
                         <div class="form-group">
                             <label style="background:#ffffff; color:#087AEB; width:100%; font-weight: normal;font-family:Source Sans Pro; font-size:1.1rem;">
-                                Room Size : @Model.roomWidthInches in (Width) × @Model.roomDepthInches in (Depth)
+                                Actual room size (from stall booking, not editable): @Model.roomWidthInches in (W) × @Model.roomDepthInches in (D)
                             </label>
                         </div>
                     </div>
@@ -190,9 +199,11 @@
                                                 {
                                                     foreach (var item in Model.inventoryItems)
                                                     {
-                                                        <div class="inventory-item"
-                                                             draggable="true"
-                                                             ondragstart="onInventoryDragStart(event)"
+                                                        var tooLargeForRoom = item.widthInches > Model.roomWidthInches || item.depthInches > Model.roomDepthInches;
+                                                        var dragStartAttr = tooLargeForRoom ? "" : "ondragstart=\"onInventoryDragStart(event)\"";
+                                                        <div class="inventory-item @(tooLargeForRoom ? "inventory-item-too-large" : "")"
+                                                             draggable="@(tooLargeForRoom ? "false" : "true")"
+                                                             @Html.Raw(dragStartAttr)
                                                              data-inventory-id="@item.inventoryId"
                                                              data-itemcode="@item.itemcode"
                                                              data-itemname="@item.itemname"
@@ -201,6 +212,10 @@
                                                             <div style="font-weight:700;">@item.itemname</div>
                                                             <div style="color:#555;">@item.itemcode</div>
                                                             <div style="color:#555;">@item.widthInches in (W) × @item.depthInches in (D)</div>
+                                                            @if (tooLargeForRoom)
+                                                            {
+                                                                <div style="color:#dc3545; font-size:0.85rem; margin-top:6px;">Larger than this stall (@Model.roomWidthInches"&nbsp;×&nbsp;@Model.roomDepthInches") — cannot be placed.</div>
+                                                            }
                                                         </div>
                                                     }
                                                 }

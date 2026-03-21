@@ -8,6 +8,7 @@ using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.FileProviders;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -181,14 +182,55 @@ BEGIN
 END";
 
                 using (var con = new SqlConnection(constr))
-                using (var cmd = new SqlCommand(sqlstr, con))
                 {
-                    cmd.Parameters.AddWithValue("@AllocationId", request.allocationId);
-                    cmd.Parameters.AddWithValue("@JsonLayout", jsonLayout);
-                    cmd.Parameters.AddWithValue("@DesignId", Guid.NewGuid());
-
                     await con.OpenAsync();
-                    await cmd.ExecuteNonQueryAsync();
+
+                    // Authoritative stall size from DB — room dimensions are not client-editable.
+                    long roomWIn = 0, roomDIn = 0;
+                    const string sqlRoom = @"
+SELECT stallmaster.stallsize1 AS roomwidthinches, stallmaster.stallsize2 AS roomdepthinches
+FROM stallbooking
+INNER JOIN stallmaster ON (stallbooking.stallid = stallmaster.stallid)
+WHERE stallbooking.bookingid = @AllocationId";
+                    using (var cmdRoom = new SqlCommand(sqlRoom, con))
+                    {
+                        cmdRoom.Parameters.AddWithValue("@AllocationId", request.allocationId);
+                        using (var rdr = await cmdRoom.ExecuteReaderAsync())
+                        {
+                            if (await rdr.ReadAsync())
+                            {
+                                if (rdr["roomwidthinches"] != DBNull.Value)
+                                    roomWIn = Convert.ToInt64(rdr["roomwidthinches"]);
+                                if (rdr["roomdepthinches"] != DBNull.Value)
+                                    roomDIn = Convert.ToInt64(rdr["roomdepthinches"]);
+                            }
+                        }
+                    }
+
+                    if (roomWIn > 0 && roomDIn > 0)
+                    {
+                        try
+                        {
+                            var root = JObject.Parse(string.IsNullOrWhiteSpace(jsonLayout) ? "{}" : jsonLayout);
+                            var room = root["room"] as JObject ?? new JObject();
+                            room["widthInches"] = roomWIn;
+                            room["depthInches"] = roomDIn;
+                            root["room"] = room;
+                            jsonLayout = root.ToString(Formatting.None);
+                        }
+                        catch (JsonException)
+                        {
+                            // Keep original payload if it is not valid JSON.
+                        }
+                    }
+
+                    using (var cmd = new SqlCommand(sqlstr, con))
+                    {
+                        cmd.Parameters.AddWithValue("@AllocationId", request.allocationId);
+                        cmd.Parameters.AddWithValue("@JsonLayout", jsonLayout);
+                        cmd.Parameters.AddWithValue("@DesignId", Guid.NewGuid());
+                        await cmd.ExecuteNonQueryAsync();
+                    }
                 }
 
                 Response.StatusCode = (int)HttpStatusCode.OK;
