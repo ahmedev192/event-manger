@@ -1,23 +1,30 @@
-/EventMasterService/bin
-/EventMasterService/.vs
-/EventMasterService/obj
-/EventMasterService.Application/bin
-/EventMasterService.Application/obj
-/EventMasterService.Core/bin
-/EventMasterService.Core/obj
-/EventMasterService.Infrastructure/bin
-/EventMasterService.Infrastructure/obj
-/EventMasterService.Service/bin
-/EventMasterService.Service/obj 
-/EventMasterService/.vs/EventMasterService/DesignTimeBuild/.dtbcache.v2
-/EventMasterService/.vs/EventMasterService/v17/.suo
-/EventMasterService/.vs/EventMasterService/v17/DocumentLayout.backup.json
-/EventMasterService/.vs/EventMasterService/v17/DocumentLayout.json
-/EventMasterService/obj/Debug/net8.0/EventMasterService.AssemblyInfo.cs
-/EventMasterService/obj/Debug/net8.0/EventMasterService.AssemblyInfoInputs.cache
-/EventMasterService/obj/EventMasterService.csproj.EntityFrameworkCore.targets
-/EventMasterService/obj/EventMasterService.csproj.nuget.dgspec.json
-/EventMasterService/obj/EventMasterService.csproj.nuget.g.props
-/EventMasterService/obj/EventMasterService.csproj.nuget.g.targets
-/EventMasterService/obj/project.assets.json
-/EventMasterService/obj/project.nuget.cache
+# Build outputs
+**/bin/
+**/obj/
+**/TestResults/
+
+# Visual Studio / VS Code / Rider
+**/.vs/
+**/*.user
+**/*.pubxml.user
+**/*.csproj.user
+**/*.sln.docstates
+**/*.suo
+**/*.userosscache
+**/.idea/
+**/serviceDependencies.local.json.user
+
+# NuGet / tooling
+**/packages/
+*.DotSettings.user
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# Local / scratch (do not commit)
+*.har
+_cookiejar.txt
+_htmlcheck.js
+_remote_*.js
+_stalldesign_remote.html

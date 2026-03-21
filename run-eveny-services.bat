@@ -2,8 +2,10 @@
 setlocal
 
 rem Start both apps (Portal + Master API) in the background.
+rem Repo root = folder containing this .bat (portable when you copy the project).
 
-set "ROOT=C:\Users\Ahmed\Desktop\Eveny-Manager"
+cd /d "%~dp0"
+set "ROOT=%CD%"
 set "MASTER_DIR=%ROOT%\EventMaster-Service\EventMasterService"
 set "PORTAL_DIR=%ROOT%\EventManagement\Event"
 set "MASTER_SLN=%ROOT%\EventMaster-Service\EventMasterService\EventMasterService.sln"
@@ -11,7 +13,7 @@ set "PORTAL_SLN=%ROOT%\EventManagement\Event\Event.sln"
 set "EVENTPORTAL_CSPROJ=%ROOT%\EventManagement\EventPortal\EventPortal.csproj"
 
 rem Always rebuild before running.
-call "%ROOT%\stop-eveny-services.bat"
+call "%~dp0stop-eveny-services.bat"
 
 echo Building EventMaster-Service (Release)...
 dotnet restore "%MASTER_SLN%"
