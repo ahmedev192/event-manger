@@ -27,12 +27,12 @@ dotnet build "%EVENTPORTAL_CSPROJ%" -c Release
 
 echo Starting EventMaster-Service (https://localhost:44304)...
 pushd "%MASTER_DIR%"
-start "" /B dotnet run --no-build -c Release --urls "https://localhost:44304"
+start "" /B cmd /c "dotnet run --no-build -c Release --urls https://localhost:44304"
 popd
 
 echo Starting EventManagement Portal (http://127.0.0.1:5101)...
 pushd "%PORTAL_DIR%"
-start "" /B dotnet run --no-build -c Release --urls "http://127.0.0.1:5101"
+start "" /B cmd /c "dotnet run --no-build -c Release --urls http://127.0.0.1:5101"
 popd
 
 echo Waiting for ports to open...

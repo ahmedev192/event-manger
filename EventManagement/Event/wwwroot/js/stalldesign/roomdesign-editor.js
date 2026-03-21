@@ -26,6 +26,8 @@
 
     const canvasEl = document.getElementById("roomCanvas");
     const previewEl = document.getElementById("preview3d");
+    const previewWebglEl = document.getElementById("preview3dWebgl");
+    const preview3dWebglToggle = document.getElementById("preview3dWebglToggle");
     const gridInput = document.getElementById("gridInchesInput");
     const selectedItemLabel = document.getElementById("selectedItemLabel");
 
@@ -44,8 +46,11 @@
 
     dlog('Booting with window.stallRoomDesign:', design);
 
-    const baseCanvasWidthPx = 900;
-    const baseCanvasHeightPx = 500;
+    /** Target pixel budget for the editor (room + staging strip must fit in width). */
+    const baseCanvasWidthPx = 800;
+    const baseCanvasHeightPx = 460;
+    /** Logical inches reserved to the right of the stall for overflow placement (scaled with the room). */
+    const stagingStripInches = 32;
 
     let roomWidthInches = Number(design.roomWidthInches || 0);
     let roomDepthInches = Number(design.roomDepthInches || 0);
@@ -53,6 +58,9 @@
     let scaleInchesToPx = 1; // computed from room size
     let roomWidthPx = 0;
     let roomDepthPx = 0;
+    /** Extra canvas width (px) to the right of the room for placing items that do not fit inside. */
+    let workspacePadPx = 0;
+    let canvasWorkspaceWidthPx = 0;
 
     let roomGridInches = Number(design.gridInches || (gridInput ? gridInput.value : 6));
     let gridPx = 1;
@@ -78,6 +86,212 @@
 
     // Visual-only dragover preview (ghost). Not part of layout/history.
     let ghostRect = null;
+
+    // WebGL (Three.js) preview state.
+    let webglLastLayoutObj = null;
+    let webgl = {
+        renderer: null,
+        scene: null,
+        camera: null,
+        floor: null
+    };
+    const WEBGL_UNIT_SCALE = 10; // purely for camera/framing; keeps geometry proportions from inches
+    const DEFAULT_ITEM_HEIGHT_INCHES = 12; // masters store only W/D; height is visual-only.
+
+    function isWebglModeEnabled() {
+        return !!(preview3dWebglToggle && preview3dWebglToggle.checked);
+    }
+
+    function syncPreviewVisibility() {
+        if (!previewWebglEl) return;
+        const enable = isWebglModeEnabled();
+        previewWebglEl.style.display = enable ? "block" : "none";
+        previewEl.style.display = enable ? "none" : "block";
+    }
+
+    function ensureWebglInitialized() {
+        if (!previewWebglEl) return false;
+        if (!window.THREE) return false; // CDN might be blocked/offline.
+        if (webgl.renderer && webgl.scene && webgl.camera) return true;
+
+        const width = Math.max(320, previewWebglEl.clientWidth || 900);
+        const height = Math.max(180, previewWebglEl.clientHeight || 350);
+
+        webgl.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        webgl.renderer.setSize(width, height, false);
+        webgl.renderer.setPixelRatio(window.devicePixelRatio || 1);
+        previewWebglEl.innerHTML = "";
+        previewWebglEl.appendChild(webgl.renderer.domElement);
+
+        webgl.scene = new THREE.Scene();
+        webgl.scene.background = null;
+
+        const roomW = Math.max(1, roomWidthInches) * WEBGL_UNIT_SCALE;
+        const roomD = Math.max(1, roomDepthInches) * WEBGL_UNIT_SCALE;
+        const centerX = roomW / 2;
+        const centerZ = roomD / 2;
+
+        const camDist = (roomW + roomD) * 0.75 + 40;
+        webgl.camera = new THREE.PerspectiveCamera(45, width / height, 0.1, camDist * 3);
+        // Isometric-ish angle.
+        webgl.camera.position.set(centerX * 1.35, camDist * 0.55, centerZ * 1.35);
+        webgl.camera.lookAt(centerX, 0, centerZ);
+
+        const ambient = new THREE.AmbientLight(0xffffff, 0.75);
+        webgl.scene.add(ambient);
+
+        const dir = new THREE.DirectionalLight(0xffffff, 0.85);
+        dir.position.set(centerX, camDist, centerZ);
+        webgl.scene.add(dir);
+
+        // Floor.
+        const floorGeom = new THREE.PlaneGeometry(roomW, roomD);
+        const floorMat = new THREE.MeshStandardMaterial({
+            color: 0xE7EEF8,
+            roughness: 0.85,
+            metalness: 0.0,
+            side: THREE.DoubleSide,
+            transparent: true,
+            opacity: 0.95
+        });
+        webgl.floor = new THREE.Mesh(floorGeom, floorMat);
+        webgl.floor.rotation.x = -Math.PI / 2;
+        webgl.floor.position.y = 0;
+        webgl.scene.add(webgl.floor);
+
+        window.addEventListener("resize", () => {
+            if (!webgl.renderer || !previewWebglEl) return;
+            const w = Math.max(320, previewWebglEl.clientWidth || 900);
+            const h = Math.max(180, previewWebglEl.clientHeight || 350);
+            webgl.renderer.setSize(w, h, false);
+            webgl.camera.aspect = w / h;
+            webgl.camera.updateProjectionMatrix();
+            webgl.renderer.render(webgl.scene, webgl.camera);
+        });
+
+        return true;
+    }
+
+    function clearWebglBoxes() {
+        if (!webgl.scene) return;
+        // Remove everything except lights and the floor mesh.
+        const keep = new Set([webgl.floor]);
+        webgl.scene.children.slice().forEach(obj => {
+            if (!obj) return;
+            if (keep.has(obj)) return;
+            // lights should have isLight flag.
+            if (obj.isLight) return;
+            webgl.scene.remove(obj);
+        });
+    }
+
+    function renderWebglFromLayout(layoutObj) {
+        if (!previewWebglEl) return;
+        if (!isWebglModeEnabled()) return;
+        if (!ensureWebglInitialized()) return;
+
+        const rw = Math.max(320, previewWebglEl.clientWidth || 1200);
+        const rh = Math.max(180, previewWebglEl.clientHeight || 420);
+        webgl.renderer.setSize(rw, rh, false);
+        webgl.renderer.setPixelRatio(window.devicePixelRatio || 1);
+        webgl.camera.aspect = rw / rh;
+        webgl.camera.updateProjectionMatrix();
+
+        const layoutItems = (layoutObj && Array.isArray(layoutObj.items)) ? layoutObj.items : [];
+        const wRoom = Math.max(1, Number(layoutObj && layoutObj.room ? layoutObj.room.widthInches : roomWidthInches) || roomWidthInches);
+        const dRoom = Math.max(1, Number(layoutObj && layoutObj.room ? layoutObj.room.depthInches : roomDepthInches) || roomDepthInches);
+
+        let floorWInches = wRoom;
+        let floorDInches = dRoom;
+        layoutItems.forEach(item => {
+            const xi = Number(item.xInches || 0);
+            const yi = Number(item.yInches || 0);
+            const wi = Number(item.widthInches || 0);
+            const di = Number(item.depthInches || 0);
+            if (wi <= 0 || di <= 0) return;
+            floorWInches = Math.max(floorWInches, xi + wi);
+            floorDInches = Math.max(floorDInches, yi + di);
+        });
+
+        const roomW = floorWInches * WEBGL_UNIT_SCALE;
+        const roomD = floorDInches * WEBGL_UNIT_SCALE;
+        if (webgl.floor) {
+            // Recreate floor to match current room grid size/room dimensions.
+            webgl.floor.geometry.dispose && webgl.floor.geometry.dispose();
+            const floorGeom = new THREE.PlaneGeometry(roomW, roomD);
+            webgl.floor.geometry = floorGeom;
+        }
+
+        // Update camera framing based on room size.
+        const centerX = roomW / 2;
+        const centerZ = roomD / 2;
+        const camDist = (roomW + roomD) * 0.75 + 40;
+        webgl.camera.position.set(centerX * 1.35, camDist * 0.55, centerZ * 1.35);
+        webgl.camera.lookAt(centerX, 0, centerZ);
+        webgl.camera.near = 0.1;
+        webgl.camera.far = camDist * 3;
+        webgl.camera.updateProjectionMatrix();
+
+        clearWebglBoxes();
+
+        const boxHeightWorld = DEFAULT_ITEM_HEIGHT_INCHES * WEBGL_UNIT_SCALE * 0.12; // visual-only scale
+        const sortedItems = layoutItems.slice().sort((a, b) => {
+            const ax = Number(a.xInches || 0) + Number(a.yInches || 0);
+            const bx = Number(b.xInches || 0) + Number(b.yInches || 0);
+            return ax - bx;
+        });
+
+        sortedItems.forEach((item, idx) => {
+            const xIn = Number(item.xInches || 0);
+            const yIn = Number(item.yInches || 0);
+            const iw = Number(item.widthInches || 0);
+            const id = Number(item.depthInches || 0);
+            if (iw <= 0 || id <= 0) return;
+
+            const isOversize = (iw > wRoom) || (id > dRoom);
+            const wWorld = iw * WEBGL_UNIT_SCALE;
+            const dWorld = id * WEBGL_UNIT_SCALE;
+
+            const geom = new THREE.BoxGeometry(wWorld, boxHeightWorld, dWorld);
+            const mat = new THREE.MeshStandardMaterial({
+                color: isOversize ? 0xFF9800 : 0x087AEB,
+                transparent: true,
+                opacity: 0.55,
+                depthWrite: false,
+                roughness: 0.55,
+                metalness: 0.05
+            });
+
+            const mesh = new THREE.Mesh(geom, mat);
+            mesh.renderOrder = idx;
+            // Align with 2D: x/y inches are the top-left corner in the 2D canvas model.
+            const cx = xIn * WEBGL_UNIT_SCALE + wWorld / 2;
+            const cz = yIn * WEBGL_UNIT_SCALE + dWorld / 2;
+            mesh.position.set(cx, boxHeightWorld / 2, cz);
+            webgl.scene.add(mesh);
+        });
+
+        webgl.renderer.render(webgl.scene, webgl.camera);
+    }
+
+    function renderPreviews(layoutObj) {
+        webglLastLayoutObj = layoutObj;
+        syncPreviewVisibility();
+        renderPreviewFromLayout(layoutObj);
+        if (isWebglModeEnabled()) {
+            renderWebglFromLayout(layoutObj);
+        }
+    }
+
+    // Keep preview panels in sync with the toggle.
+    if (preview3dWebglToggle) {
+        preview3dWebglToggle.addEventListener("change", () => {
+            syncPreviewVisibility();
+            const layout = webglLastLayoutObj || serializeLayout();
+            if (isWebglModeEnabled()) renderWebglFromLayout(layout);
+            else renderPreviewFromLayout(layout);
+        });
+    }
 
     function getGridInches() {
         const v = Number(gridInput && gridInput.value ? gridInput.value : roomGridInches);
@@ -116,6 +330,152 @@
         return Math.round(valuePx / gridPx) * gridPx;
     }
 
+    function aabbOverlapPx(l1, t1, w1, h1, l2, t2, w2, h2) {
+        return l1 < l2 + w2 && l2 < l1 + w1 && t1 < t2 + h2 && t2 < t1 + h1;
+    }
+
+    function getInventoryRectsForOverlap(excludeFabricObj) {
+        if (!fabricCanvas) return [];
+        return fabricCanvas.getObjects().filter(o => o && o.inventoryId && o !== excludeFabricObj).map(o => ({
+            left: o.left,
+            top: o.top,
+            w: o.getScaledWidth(),
+            h: o.getScaledHeight()
+        }));
+    }
+
+    function hitsAnyInventory(left, top, w, h, others) {
+        return others.some(r => aabbOverlapPx(left, top, w, h, r.left, r.top, r.w, r.h));
+    }
+
+    /** Widen the Fabric canvas so items can continue in a staging strip to the right of the stall. */
+    function growCanvasWorkspaceToFitRightEdge(requiredRightPx) {
+        if (!fabricCanvas || !canvasEl || gridPx <= 0) return;
+        const margin = Math.max(gridPx * 2, 10);
+        const needed = Math.ceil((requiredRightPx + margin) / gridPx) * gridPx;
+        if (needed <= canvasWorkspaceWidthPx) return;
+
+        canvasWorkspaceWidthPx = needed;
+        workspacePadPx = Math.max(0, canvasWorkspaceWidthPx - roomWidthPx);
+        canvasEl.width = canvasWorkspaceWidthPx;
+        fabricCanvas.setDimensions({ width: canvasWorkspaceWidthPx, height: roomDepthPx });
+        try {
+            fabricCanvas.calcOffset();
+        } catch (_) {
+            // ignore
+        }
+        drawRoomBoundaryAndGrid();
+    }
+
+    /**
+     * After clamp, if this rect overlaps another inventory item, find the first free grid slot:
+     * scan inside the room, then staging to the right (scan beyond initial strip; grow canvas as needed).
+     */
+    function resolveNonOverlappingGridPosition(rectObj, excludeFabricObj) {
+        if (!fabricCanvas || !rectObj || gridPx <= 0) return;
+
+        const w = rectObj.getScaledWidth();
+        const h = rectObj.getScaledHeight();
+        const others = getInventoryRectsForOverlap(excludeFabricObj);
+
+        const maxLeftInRoom = roomWidthPx - w;
+        const maxTop = roomDepthPx - h;
+        const maxLeftCanvasNow = Math.max(roomWidthPx, canvasWorkspaceWidthPx - w);
+
+        function clampTop(t) {
+            let top = snapPx(t);
+            if (maxTop >= 0) top = Math.max(0, Math.min(top, maxTop));
+            else top = Math.max(maxTop, Math.min(top, 0));
+            return top;
+        }
+
+        function clampLeftRoom(l) {
+            let left = snapPx(l);
+            if (maxLeftInRoom >= 0) left = Math.max(0, Math.min(left, maxLeftInRoom));
+            else left = Math.max(maxLeftInRoom, Math.min(left, 0));
+            return left;
+        }
+
+        let left = rectObj.left;
+        let top = rectObj.top;
+
+        // Match clampAndSnapRect horizontal rules at current canvas width.
+        left = snapPx(left);
+        top = snapPx(top);
+        if (maxLeftInRoom >= 0) left = Math.max(0, Math.min(left, maxLeftCanvasNow));
+        else left = Math.max(maxLeftInRoom, Math.min(left, maxLeftCanvasNow));
+        if (maxTop >= 0) top = Math.max(0, Math.min(top, maxTop));
+        else top = Math.max(maxTop, Math.min(top, 0));
+
+        if (!hitsAnyInventory(left, top, w, h, others)) {
+            rectObj.set({ left, top });
+            rectObj.setCoords();
+            return;
+        }
+
+        const minLc = maxLeftInRoom >= 0 ? 0 : maxLeftInRoom;
+        const maxLc = maxLeftInRoom >= 0 ? maxLeftInRoom : 0;
+        const minTc = maxTop >= 0 ? 0 : maxTop;
+        const maxTc = maxTop >= 0 ? maxTop : 0;
+
+        for (let ty = minTc; ty <= maxTc + 1e-6; ty += gridPx) {
+            for (let lx = minLc; lx <= maxLc + 1e-6; lx += gridPx) {
+                const l = clampLeftRoom(lx);
+                const t = clampTop(ty);
+                if (!hitsAnyInventory(l, t, w, h, others)) {
+                    rectObj.set({ left: l, top: t });
+                    rectObj.setCoords();
+                    return;
+                }
+            }
+        }
+
+        // Staging: do NOT clamp to current canvas width (that capped the strip and caused pile-ups).
+        const stripT0 = 0;
+        const stripT1 = maxTop >= 0 ? maxTop : 0;
+        const scanHorizPx = Math.min(12000, Math.max(
+            roomWidthPx + 200 * gridPx,
+            roomWidthPx + 60 * Math.max(w, gridPx)
+        ));
+
+        for (let ty = stripT0; ty <= stripT1 + 1e-6; ty += gridPx) {
+            const t = clampTop(ty);
+            for (let lx = roomWidthPx; lx <= scanHorizPx + w + 1e-6; lx += gridPx) {
+                let l = snapPx(lx);
+                if (l < roomWidthPx - 1e-6) continue;
+                if (!hitsAnyInventory(l, t, w, h, others)) {
+                    growCanvasWorkspaceToFitRightEdge(l + w);
+                    rectObj.set({ left: l, top: t });
+                    rectObj.setCoords();
+                    return;
+                }
+            }
+        }
+
+        // Pack after rightmost occupied rect (still on grid), grow as needed.
+        let packLeft = roomWidthPx;
+        others.forEach(r => {
+            packLeft = Math.max(packLeft, r.left + r.w);
+        });
+        packLeft = snapPx(packLeft);
+        if (packLeft < roomWidthPx) packLeft = roomWidthPx;
+        let t0 = clampTop(stripT0);
+        let guard = 0;
+        while (guard < 400) {
+            if (!hitsAnyInventory(packLeft, t0, w, h, others)) {
+                growCanvasWorkspaceToFitRightEdge(packLeft + w);
+                rectObj.set({ left: packLeft, top: t0 });
+                rectObj.setCoords();
+                return;
+            }
+            packLeft += gridPx;
+            guard++;
+        }
+
+        rectObj.set({ left, top });
+        rectObj.setCoords();
+    }
+
     function clampAndSnapRect(rectObj) {
         if (!rectObj || !rectObj.left && rectObj.left !== 0) return;
 
@@ -125,15 +485,15 @@
         let left = snapPx(rectObj.left);
         let top = snapPx(rectObj.top);
 
-        // If the object is larger than the room, center it so the user sees more than just (0,0).
-        const maxLeft = roomWidthPx - objW;
+        const maxLeftInRoom = roomWidthPx - objW;
         const maxTop = roomDepthPx - objH;
+        const maxLeftCanvas = Math.max(roomWidthPx, canvasWorkspaceWidthPx - objW);
 
-        if (maxLeft >= 0) left = Math.max(0, Math.min(left, maxLeft));
-        else left = snapPx(maxLeft / 2); // allow negative coords (center oversize object)
+        if (maxLeftInRoom >= 0) left = Math.max(0, Math.min(left, maxLeftCanvas));
+        else left = Math.max(maxLeftInRoom, Math.min(left, maxLeftCanvas));
 
         if (maxTop >= 0) top = Math.max(0, Math.min(top, maxTop));
-        else top = snapPx(maxTop / 2);
+        else top = Math.max(maxTop, Math.min(top, 0));
 
         rectObj.set({ left, top });
         rectObj.setCoords();
@@ -285,7 +645,7 @@
             placedItemCount: (snapshotObj.items || []).length,
             snapshotJsonLength: snapshotJson.length
         });
-        renderPreviewFromLayout(snapshotObj);
+        renderPreviews(snapshotObj);
     }
 
     function clearPlacedItems() {
@@ -312,7 +672,21 @@
             itemsCount: Array.isArray(snapshotObj && snapshotObj.items) ? snapshotObj.items.length : 0
         });
 
+        // Pixel-perfect: restore grid size before snapping/clamping objects.
+        if (snapshotObj && snapshotObj.room && Number.isFinite(Number(snapshotObj.room.gridInches))) {
+            const savedGrid = Number(snapshotObj.room.gridInches);
+            // Keep same clamping semantics as getGridInches (grid cannot exceed room side).
+            const minRoomSide = Math.max(1, Math.floor(Math.min(roomWidthInches || 0, roomDepthInches || 0)));
+            const clampedGrid = Math.max(1, Math.min(savedGrid, minRoomSide));
+
+            roomGridInches = clampedGrid;
+            gridPx = roomGridInches * scaleInchesToPx;
+            if (gridInput) gridInput.value = String(roomGridInches);
+            drawRoomBoundaryAndGrid();
+        }
+
         isRestoring = true;
+        removeGhostRect();
         clearPlacedItems();
 
         const items = Array.isArray(snapshotObj.items) ? snapshotObj.items : [];
@@ -355,13 +729,14 @@
             rect.itemcode = item.itemcode || "";
 
             clampAndSnapRect(rect);
+            resolveNonOverlappingGridPosition(rect, null);
             fabricCanvas.add(rect);
-            fabricCanvas.bringToFront(rect);
         });
 
         isRestoring = false;
+        reorderInventoryByDepth();
         fabricCanvas.requestRenderAll();
-        renderPreviewFromLayout(snapshotObj);
+        renderPreviews(snapshotObj);
     }
 
     function roomDesignUndo() {
@@ -532,10 +907,11 @@
         rect.itemname = itemData.itemname || "";
 
         clampAndSnapRect(rect);
+        resolveNonOverlappingGridPosition(rect, null);
 
         fabricCanvas.add(rect);
         fabricCanvas.setActiveObject(rect);
-        fabricCanvas.bringToFront(rect); // ensure not hidden under boundary/grid
+        reorderInventoryByDepth();
         rect.setCoords();
         fabricCanvas.requestRenderAll();
         fabricCanvas.renderAll();
@@ -544,9 +920,18 @@
         pushHistorySnapshot();
     }
 
+    /** Isometric-style stacking: smaller (left+top) drawn behind, larger in front. */
+    function reorderInventoryByDepth() {
+        if (!fabricCanvas) return;
+        const items = fabricCanvas.getObjects().filter(o => o && o.inventoryId);
+        items.sort((a, b) => (a.left + a.top) - (b.left + b.top));
+        items.forEach(o => fabricCanvas.bringToFront(o));
+        if (ghostRect) fabricCanvas.bringToFront(ghostRect);
+    }
+
     function drawRoomBoundaryAndGrid() {
         // Clear previous boundary/grid, but keep placed items.
-        const boundaryAndGrid = fabricCanvas.getObjects().filter(o => o && o.isRoomBoundary);
+        const boundaryAndGrid = fabricCanvas.getObjects().filter(o => o && (o.isRoomBoundary || o.isWorkspacePad));
         boundaryAndGrid.forEach(o => fabricCanvas.remove(o));
 
         const gridLines = fabricCanvas.getObjects().filter(o => o && o.isGridLine);
@@ -578,6 +963,27 @@
         });
         boundary.isRoomBoundary = true;
         fabricCanvas.add(boundary);
+
+        const padW = Math.max(0, canvasWorkspaceWidthPx - roomWidthPx);
+        if (padW > 0) {
+            const workspacePad = new fabric.Rect({
+                left: roomWidthPx,
+                top: 0,
+                width: padW,
+                height: roomDepthPx,
+                originX: "left",
+                originY: "top",
+                fill: "rgba(0, 0, 0, 0.04)",
+                stroke: "rgba(0,0,0,0.12)",
+                strokeWidth: 1,
+                strokeDashArray: [6, 4],
+                selectable: false,
+                evented: false
+            });
+            workspacePad.isWorkspacePad = true;
+            fabricCanvas.add(workspacePad);
+            fabricCanvas.sendToBack(workspacePad);
+        }
 
         // Draw grid for visual clarity.
         gridPx = roomGridInches * scaleInchesToPx;
@@ -617,10 +1023,11 @@
         }
 
         fabricCanvas.sendToBack(boundary);
-        // Ensure inventory items stay above boundary/grid after redraw.
         fabricCanvas.getObjects().forEach(o => {
-            if (o && (o.inventoryId || o.isGhostRect)) fabricCanvas.bringToFront(o);
+            if (o && o.isWorkspacePad) fabricCanvas.sendToBack(o);
         });
+        // Inventory above boundary/grid; order by depth so overlaps look consistent.
+        reorderInventoryByDepth();
         fabricCanvas.requestRenderAll();
     }
 
@@ -663,7 +1070,20 @@
         const d = roomDepthInches;
         if (w <= 0 || d <= 0) return;
 
-        const maxSum = w + d;
+        const items = (layoutObj && Array.isArray(layoutObj.items)) ? layoutObj.items : [];
+        let wDraw = w;
+        let dDraw = d;
+        items.forEach(item => {
+            const x = Number(item.xInches || 0);
+            const y = Number(item.yInches || 0);
+            const iw = Number(item.widthInches || 0);
+            const id = Number(item.depthInches || 0);
+            if (iw <= 0 || id <= 0) return;
+            wDraw = Math.max(wDraw, x + iw);
+            dDraw = Math.max(dDraw, y + id);
+        });
+
+        const maxSum = wDraw + dDraw;
         const tileW = Math.max(1, previewEl.width / (maxSum * 1.5 + 10));
         const tileH = tileW * 0.5;
 
@@ -684,22 +1104,36 @@
             previewCtx.closePath();
         }
 
-        // Draw floor (room) outline.
+        // Workspace (room + staging) dashed outline when extended past stall.
+        if (wDraw > w + 0.01 || dDraw > d + 0.01) {
+            const outerTop = [
+                point(0, 0),
+                point(wDraw, 0),
+                point(wDraw, dDraw),
+                point(0, dDraw)
+            ];
+            previewCtx.strokeStyle = "rgba(0,0,0,0.22)";
+            previewCtx.lineWidth = 1.5;
+            previewCtx.setLineDash([6, 4]);
+            polygon(outerTop);
+            previewCtx.stroke();
+            previewCtx.setLineDash([]);
+        }
+
+        // Stall (allocated room) outline.
         const roomTop = [
             point(0, 0),
             point(w, 0),
             point(w, d),
             point(0, d)
         ];
-        previewCtx.strokeStyle = "rgba(0,0,0,0.4)";
+        previewCtx.strokeStyle = "rgba(0,0,0,0.45)";
         previewCtx.lineWidth = 2;
         polygon(roomTop);
         previewCtx.stroke();
 
         const DEFAULT_HEIGHT_INCHES = 12; // no height info in masters; this is a visual-only preview.
         const heightOff = DEFAULT_HEIGHT_INCHES * tileH * 0.9;
-
-        const items = (layoutObj && Array.isArray(layoutObj.items)) ? layoutObj.items : [];
         // Painter's algorithm: far items (smaller x+y) first.
         items.sort((a, b) => (Number(a.xInches || 0) + Number(a.yInches || 0)) - (Number(b.xInches || 0) + Number(b.yInches || 0)));
 
@@ -757,11 +1191,18 @@
             roomDepthInches = roomDepthInches > 0 ? roomDepthInches : 1;
         }
 
-        scaleInchesToPx = Math.min(baseCanvasWidthPx / roomWidthInches, baseCanvasHeightPx / roomDepthInches);
+        // Scale so (room width + staging strip) fits in baseCanvasWidthPx — avoids a huge px strip when the stall is tiny.
+        const effectiveWidthInches = roomWidthInches + stagingStripInches;
+        scaleInchesToPx = Math.min(
+            baseCanvasWidthPx / effectiveWidthInches,
+            baseCanvasHeightPx / roomDepthInches
+        );
         roomWidthPx = Math.round(roomWidthInches * scaleInchesToPx);
         roomDepthPx = Math.round(roomDepthInches * scaleInchesToPx);
+        workspacePadPx = Math.round(stagingStripInches * scaleInchesToPx);
+        canvasWorkspaceWidthPx = roomWidthPx + workspacePadPx;
 
-        canvasEl.width = roomWidthPx;
+        canvasEl.width = canvasWorkspaceWidthPx;
         canvasEl.height = roomDepthPx;
 
         fabricCanvas = new fabric.Canvas(canvasEl, {
@@ -776,7 +1217,9 @@
             roomWidthPx,
             roomDepthPx,
             initialGridInches: getGridInches(),
-            canvasSize: { w: canvasEl.width, h: canvasEl.height }
+            canvasSize: { w: canvasEl.width, h: canvasEl.height },
+            workspacePadPx,
+            canvasWorkspaceWidthPx
         });
 
         // Room boundary + grid.
@@ -818,6 +1261,12 @@
                         dlog('fabric mouse:up after move -> pushing snapshot. undo len:', historyUndoStack.length);
                     }
                 }
+                const moved = fabricCanvas.getActiveObject();
+                if (moved && moved.inventoryId) {
+                    clampAndSnapRect(moved);
+                    resolveNonOverlappingGridPosition(moved, moved);
+                }
+                reorderInventoryByDepth();
                 pushHistorySnapshot();
             }
         });
@@ -1004,7 +1453,10 @@
                 suppressHistory = true;
                 const placed = fabricCanvas.getObjects().filter(o => o && o.inventoryId);
                 dlog('gridInput change: placed inventory items:', placed.length);
-                placed.forEach(o => clampAndSnapRect(o));
+                placed.forEach(o => {
+                    clampAndSnapRect(o);
+                    resolveNonOverlappingGridPosition(o, o);
+                });
                 suppressHistory = false;
 
                 fabricCanvas.requestRenderAll();
@@ -1025,6 +1477,18 @@
             const layoutObj = JSON.parse(saved);
             if (!layoutObj || !Array.isArray(layoutObj.items)) return;
 
+            // Pixel-perfect: restore grid size before snapping/clamping objects.
+            if (layoutObj.room && Number.isFinite(Number(layoutObj.room.gridInches))) {
+                const savedGrid = Number(layoutObj.room.gridInches);
+                const minRoomSide = Math.max(1, Math.floor(Math.min(roomWidthInches || 0, roomDepthInches || 0)));
+                const clampedGrid = Math.max(1, Math.min(savedGrid, minRoomSide));
+
+                roomGridInches = clampedGrid;
+                gridPx = roomGridInches * scaleInchesToPx;
+                if (gridInput) gridInput.value = String(roomGridInches);
+                drawRoomBoundaryAndGrid();
+            }
+
             dlog('loadInitialLayout: parsed layoutObj:', {
                 hasRoom: !!layoutObj.room,
                 itemsCount: layoutObj.items.length,
@@ -1032,6 +1496,7 @@
             });
 
             isRestoring = true;
+            removeGhostRect();
             // Clear any accidentally-added items.
             clearPlacedItems();
 
@@ -1076,6 +1541,7 @@
                 rect.itemcode = item.itemcode || "";
 
                 clampAndSnapRect(rect);
+                resolveNonOverlappingGridPosition(rect, null);
                 fabricCanvas.add(rect);
 
                 if (DEBUG && (!rect.inventoryId || !rect.widthInches || !rect.depthInches)) {
@@ -1083,6 +1549,7 @@
                 }
             });
 
+            reorderInventoryByDepth();
         fabricCanvas.requestRenderAll();
         fabricCanvas.renderAll();
             isRestoring = false;
@@ -1090,7 +1557,7 @@
             // Initialize undo stack with the restored layout.
             historyUndoStack = [JSON.stringify(serializeLayout())];
             historyRedoStack = [];
-            renderPreviewFromLayout(layoutObj);
+            renderPreviews(layoutObj);
         } catch (e) {
             derr('loadInitialLayout: JSON.parse failed. Error:', e, {
                 savedType: typeof saved,
@@ -1115,7 +1582,7 @@
         loadInitialLayout();
 
         // Initial preview.
-        renderPreviewFromLayout(serializeLayout());
+        renderPreviews(serializeLayout());
         dlog('Final render complete. preview should show based on current layout.');
     } catch (e) {
         derr('Main init failed (initCanvas / restore / render):', e);

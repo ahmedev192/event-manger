@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Event.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+96d0df48536ae5c8d99ef6aadfc063e2f007c770")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d74bfda91132b6c78ab8b258184ac817133a35fb")]
 [assembly: System.Reflection.AssemblyProductAttribute("Event.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Event.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

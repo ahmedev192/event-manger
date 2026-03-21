@@ -26,11 +26,36 @@
     #roomCanvas {
         border: 1px solid #ccc;
         background: #ffffff;
+        vertical-align: top;
+    }
+
+    .room-design-canvas-wrap {
+        max-width: 100%;
+        overflow-x: auto;
     }
 
     #preview3d {
         border: 1px solid #ccc;
         background: #ffffff;
+        display: block;
+        width: 100%;
+        max-width: min(960px, 96vw);
+        height: auto;
+    }
+
+    .preview3d-wrap {
+        width: 100%;
+        max-width: min(960px, 96vw);
+    }
+
+    #preview3dWebgl {
+        width: 100% !important;
+        max-width: min(960px, 96vw);
+        min-height: 280px;
+        height: 280px;
+        border: 1px solid #ccc;
+        background: #f8fafc;
+        box-sizing: border-box;
     }
 </style>
 
@@ -145,7 +170,9 @@
                                                 </div>
                                             </div>
 
-                                            <canvas id="roomCanvas"></canvas>
+                                            <div class="room-design-canvas-wrap">
+                                                <canvas id="roomCanvas"></canvas>
+                                            </div>
 
                                             <div style="margin-top:10px;">
                                                 <label id="selectedItemLabel" style="background:#ffffff; color:#222; font-weight:normal;font-family:Source Sans Pro;">
@@ -185,8 +212,18 @@
 
                                     <div class="row" style="margin-top:20px;">
                                         <div class="col-md-12">
-                                            <h5 style="font-weight:700;">3D Preview (Lightweight)</h5>
-                                            <canvas id="preview3d" width="900" height="350"></canvas>
+                                            <div style="display:flex; gap:12px; align-items:center; margin-bottom:10px; flex-wrap:wrap;">
+                                                <h5 style="font-weight:700; margin:0;">3D Preview</h5>
+                                                <label style="margin:0; display:flex; align-items:center; gap:8px; font-weight:600; cursor:pointer;">
+                                                    <input id="preview3dWebglToggle" type="checkbox" />
+                                                    WebGL Preview
+                                                </label>
+                                            </div>
+
+                                            <div class="preview3d-wrap">
+                                                <canvas id="preview3d" width="900" height="280"></canvas>
+                                                <div id="preview3dWebgl" style="display:none;"></div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -213,6 +250,7 @@
 
 
 @section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
     <script src="~/js/stalldesign/roomdesign-editor.js"></script>
     <script>
         // Debug helper for this page:
