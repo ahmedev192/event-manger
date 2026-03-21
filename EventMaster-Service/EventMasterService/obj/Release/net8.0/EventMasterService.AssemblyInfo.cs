@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EventMasterService")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7ca8144f13d38ed8303925b95987740dd1ed0a40")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1e7633d204a01626182537e4322027ba4916ff8f")]
 [assembly: System.Reflection.AssemblyProductAttribute("EventMasterService")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EventMasterService")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

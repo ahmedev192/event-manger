@@ -78,7 +78,7 @@ namespace EventPortal.Controllers
                     }
 
                     // Room size (in inches) from `stallbooking` -> `stallmaster`.
-                    model.gridInches = 6; // default grid size; user can change in the UI.
+                    model.gridInches = 1; // default grid size; user can change in the UI.
                     sqlstr = " select stallmaster.stallsize1 as roomwidthinches, stallmaster.stallsize2 as roomdepthinches " +
                               " from stallbooking " +
                               " inner join stallmaster on (stallbooking.stallid=stallmaster.stallid) " +

@@ -65,7 +65,7 @@
     let canvasWorkspaceWidthPx = 0;
     let canvasWorkspaceHeightPx = 0;
 
-    let roomGridInches = Number(design.gridInches || (gridInput ? gridInput.value : 6));
+    let roomGridInches = Number(design.gridInches || (gridInput ? gridInput.value : 1));
     let gridPx = 1;
 
     dlog('Initial design values (raw):', {

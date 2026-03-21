@@ -22,7 +22,7 @@ namespace Event.Core.Entities.DTO
         public long roomDepthInches { get; set; }
 
         // Grid size in inches (user configurable in UI).
-        public long gridInches { get; set; }
+        public long gridInches { get; set; } = 1;
 
         public List<roomdesigninventoryitemDTO> inventoryItems { get; set; } = new List<roomdesigninventoryitemDTO>();
 
