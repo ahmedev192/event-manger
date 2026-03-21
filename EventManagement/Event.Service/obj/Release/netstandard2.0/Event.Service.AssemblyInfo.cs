@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Event.Service")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d74bfda91132b6c78ab8b258184ac817133a35fb")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7ca8144f13d38ed8303925b95987740dd1ed0a40")]
 [assembly: System.Reflection.AssemblyProductAttribute("Event.Service")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Event.Service")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

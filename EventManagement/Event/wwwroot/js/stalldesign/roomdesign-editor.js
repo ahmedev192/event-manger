@@ -49,8 +49,9 @@
     /** Target pixel budget for the editor (room + staging strip must fit in width). */
     const baseCanvasWidthPx = 800;
     const baseCanvasHeightPx = 460;
-    /** Logical inches reserved to the right of the stall for overflow placement (scaled with the room). */
+    /** Logical inches reserved beside the stall for overflow placement (scaled with the room). */
     const stagingStripInches = 32;
+    const stagingStripInchesY = 32;
 
     let roomWidthInches = Number(design.roomWidthInches || 0);
     let roomDepthInches = Number(design.roomDepthInches || 0);
@@ -58,9 +59,11 @@
     let scaleInchesToPx = 1; // computed from room size
     let roomWidthPx = 0;
     let roomDepthPx = 0;
-    /** Extra canvas width (px) to the right of the room for placing items that do not fit inside. */
+    /** Extra canvas size (px) beyond the stall for overflow placement (right + below). */
     let workspacePadPx = 0;
+    let workspacePadYPx = 0;
     let canvasWorkspaceWidthPx = 0;
+    let canvasWorkspaceHeightPx = 0;
 
     let roomGridInches = Number(design.gridInches || (gridInput ? gridInput.value : 6));
     let gridPx = 1;
@@ -358,7 +361,7 @@
         canvasWorkspaceWidthPx = needed;
         workspacePadPx = Math.max(0, canvasWorkspaceWidthPx - roomWidthPx);
         canvasEl.width = canvasWorkspaceWidthPx;
-        fabricCanvas.setDimensions({ width: canvasWorkspaceWidthPx, height: roomDepthPx });
+        fabricCanvas.setDimensions({ width: canvasWorkspaceWidthPx, height: canvasWorkspaceHeightPx });
         try {
             fabricCanvas.calcOffset();
         } catch (_) {
@@ -367,9 +370,34 @@
         drawRoomBoundaryAndGrid();
     }
 
+    /** Taller canvas so items can continue in a staging strip below the stall. */
+    function growCanvasWorkspaceToFitBottomEdge(requiredBottomPx) {
+        if (!fabricCanvas || !canvasEl || gridPx <= 0) return;
+        const margin = Math.max(gridPx * 2, 10);
+        const needed = Math.ceil((requiredBottomPx + margin) / gridPx) * gridPx;
+        if (needed <= canvasWorkspaceHeightPx) return;
+
+        canvasWorkspaceHeightPx = needed;
+        workspacePadYPx = Math.max(0, canvasWorkspaceHeightPx - roomDepthPx);
+        canvasEl.height = canvasWorkspaceHeightPx;
+        fabricCanvas.setDimensions({ width: canvasWorkspaceWidthPx, height: canvasWorkspaceHeightPx });
+        try {
+            fabricCanvas.calcOffset();
+        } catch (_) {
+            // ignore
+        }
+        drawRoomBoundaryAndGrid();
+    }
+
+    /** Ensure canvas is large enough before clamp/snap (e.g. saved layouts below or right of stall). */
+    function ensureWorkspaceFitsRectPx(leftPx, topPx, wPx, hPx) {
+        growCanvasWorkspaceToFitRightEdge(leftPx + wPx);
+        growCanvasWorkspaceToFitBottomEdge(topPx + hPx);
+    }
+
     /**
      * After clamp, if this rect overlaps another inventory item, find the first free grid slot:
-     * scan inside the room, then staging to the right (scan beyond initial strip; grow canvas as needed).
+     * scan inside the room, then staging to the right, then staging below, growing canvas as needed.
      */
     function resolveNonOverlappingGridPosition(rectObj, excludeFabricObj) {
         if (!fabricCanvas || !rectObj || gridPx <= 0) return;
@@ -379,13 +407,14 @@
         const others = getInventoryRectsForOverlap(excludeFabricObj);
 
         const maxLeftInRoom = roomWidthPx - w;
-        const maxTop = roomDepthPx - h;
+        const maxTopInRoom = roomDepthPx - h;
         const maxLeftCanvasNow = Math.max(roomWidthPx, canvasWorkspaceWidthPx - w);
+        const maxTopCanvasNow = Math.max(roomDepthPx, canvasWorkspaceHeightPx - h);
 
-        function clampTop(t) {
+        function clampTopInRoom(t) {
             let top = snapPx(t);
-            if (maxTop >= 0) top = Math.max(0, Math.min(top, maxTop));
-            else top = Math.max(maxTop, Math.min(top, 0));
+            if (maxTopInRoom >= 0) top = Math.max(0, Math.min(top, maxTopInRoom));
+            else top = Math.max(maxTopInRoom, Math.min(top, 0));
             return top;
         }
 
@@ -396,16 +425,22 @@
             return left;
         }
 
+        function clampLeftToCanvas(lRaw) {
+            let l = snapPx(lRaw);
+            if (maxLeftInRoom >= 0) l = Math.max(0, Math.min(l, canvasWorkspaceWidthPx - w));
+            else l = Math.max(maxLeftInRoom, Math.min(l, canvasWorkspaceWidthPx - w));
+            return l;
+        }
+
         let left = rectObj.left;
         let top = rectObj.top;
 
-        // Match clampAndSnapRect horizontal rules at current canvas width.
         left = snapPx(left);
         top = snapPx(top);
         if (maxLeftInRoom >= 0) left = Math.max(0, Math.min(left, maxLeftCanvasNow));
         else left = Math.max(maxLeftInRoom, Math.min(left, maxLeftCanvasNow));
-        if (maxTop >= 0) top = Math.max(0, Math.min(top, maxTop));
-        else top = Math.max(maxTop, Math.min(top, 0));
+        if (maxTopInRoom >= 0) top = Math.max(0, Math.min(top, maxTopCanvasNow));
+        else top = Math.max(maxTopInRoom, Math.min(top, maxTopCanvasNow));
 
         if (!hitsAnyInventory(left, top, w, h, others)) {
             rectObj.set({ left, top });
@@ -415,13 +450,13 @@
 
         const minLc = maxLeftInRoom >= 0 ? 0 : maxLeftInRoom;
         const maxLc = maxLeftInRoom >= 0 ? maxLeftInRoom : 0;
-        const minTc = maxTop >= 0 ? 0 : maxTop;
-        const maxTc = maxTop >= 0 ? maxTop : 0;
+        const minTc = maxTopInRoom >= 0 ? 0 : maxTopInRoom;
+        const maxTc = maxTopInRoom >= 0 ? maxTopInRoom : 0;
 
         for (let ty = minTc; ty <= maxTc + 1e-6; ty += gridPx) {
             for (let lx = minLc; lx <= maxLc + 1e-6; lx += gridPx) {
                 const l = clampLeftRoom(lx);
-                const t = clampTop(ty);
+                const t = clampTopInRoom(ty);
                 if (!hitsAnyInventory(l, t, w, h, others)) {
                     rectObj.set({ left: l, top: t });
                     rectObj.setCoords();
@@ -430,21 +465,22 @@
             }
         }
 
-        // Staging: do NOT clamp to current canvas width (that capped the strip and caused pile-ups).
+        // Staging to the right of the stall (same row band as inside room height).
         const stripT0 = 0;
-        const stripT1 = maxTop >= 0 ? maxTop : 0;
+        const stripT1 = maxTopInRoom >= 0 ? maxTopInRoom : 0;
         const scanHorizPx = Math.min(12000, Math.max(
             roomWidthPx + 200 * gridPx,
             roomWidthPx + 60 * Math.max(w, gridPx)
         ));
 
         for (let ty = stripT0; ty <= stripT1 + 1e-6; ty += gridPx) {
-            const t = clampTop(ty);
+            const t = clampTopInRoom(ty);
             for (let lx = roomWidthPx; lx <= scanHorizPx + w + 1e-6; lx += gridPx) {
                 let l = snapPx(lx);
                 if (l < roomWidthPx - 1e-6) continue;
                 if (!hitsAnyInventory(l, t, w, h, others)) {
                     growCanvasWorkspaceToFitRightEdge(l + w);
+                    growCanvasWorkspaceToFitBottomEdge(t + h);
                     rectObj.set({ left: l, top: t });
                     rectObj.setCoords();
                     return;
@@ -452,23 +488,71 @@
             }
         }
 
-        // Pack after rightmost occupied rect (still on grid), grow as needed.
+        // Staging below the stall (full width of workspace).
+        const scanVertPx = Math.min(12000, Math.max(
+            roomDepthPx + 200 * gridPx,
+            roomDepthPx + 60 * Math.max(h, gridPx)
+        ));
+        const scanBelowWidthPx = Math.min(12000, Math.max(
+            canvasWorkspaceWidthPx + w,
+            roomWidthPx + 200 * gridPx
+        ));
+
+        for (let ty = roomDepthPx; ty <= scanVertPx + h + 1e-6; ty += gridPx) {
+            let t = snapPx(ty);
+            if (t < roomDepthPx - 1e-6) continue;
+            for (let lx = 0; lx <= scanBelowWidthPx + 1e-6; lx += gridPx) {
+                const l = clampLeftToCanvas(lx);
+                if (!hitsAnyInventory(l, t, w, h, others)) {
+                    growCanvasWorkspaceToFitRightEdge(l + w);
+                    growCanvasWorkspaceToFitBottomEdge(t + h);
+                    rectObj.set({ left: l, top: t });
+                    rectObj.setCoords();
+                    return;
+                }
+            }
+        }
+
+        // Pack after rightmost occupied rect.
         let packLeft = roomWidthPx;
         others.forEach(r => {
             packLeft = Math.max(packLeft, r.left + r.w);
         });
         packLeft = snapPx(packLeft);
         if (packLeft < roomWidthPx) packLeft = roomWidthPx;
-        let t0 = clampTop(stripT0);
+        let t0 = clampTopInRoom(stripT0);
         let guard = 0;
         while (guard < 400) {
             if (!hitsAnyInventory(packLeft, t0, w, h, others)) {
                 growCanvasWorkspaceToFitRightEdge(packLeft + w);
+                growCanvasWorkspaceToFitBottomEdge(t0 + h);
                 rectObj.set({ left: packLeft, top: t0 });
                 rectObj.setCoords();
                 return;
             }
             packLeft += gridPx;
+            guard++;
+        }
+
+        // Pack below lowest occupied rect.
+        let packTop = roomDepthPx;
+        others.forEach(r => {
+            packTop = Math.max(packTop, r.top + r.h);
+        });
+        packTop = snapPx(packTop);
+        if (packTop < roomDepthPx) packTop = roomDepthPx;
+        guard = 0;
+        let packLx = 0;
+        while (guard < 400) {
+            const l = clampLeftToCanvas(packLx);
+            if (!hitsAnyInventory(l, packTop, w, h, others)) {
+                growCanvasWorkspaceToFitRightEdge(l + w);
+                growCanvasWorkspaceToFitBottomEdge(packTop + h);
+                rectObj.set({ left: l, top: packTop });
+                rectObj.setCoords();
+                return;
+            }
+            packLx += gridPx;
             guard++;
         }
 
@@ -486,14 +570,15 @@
         let top = snapPx(rectObj.top);
 
         const maxLeftInRoom = roomWidthPx - objW;
-        const maxTop = roomDepthPx - objH;
+        const maxTopInRoom = roomDepthPx - objH;
         const maxLeftCanvas = Math.max(roomWidthPx, canvasWorkspaceWidthPx - objW);
+        const maxTopCanvas = Math.max(roomDepthPx, canvasWorkspaceHeightPx - objH);
 
         if (maxLeftInRoom >= 0) left = Math.max(0, Math.min(left, maxLeftCanvas));
         else left = Math.max(maxLeftInRoom, Math.min(left, maxLeftCanvas));
 
-        if (maxTop >= 0) top = Math.max(0, Math.min(top, maxTop));
-        else top = Math.max(maxTop, Math.min(top, 0));
+        if (maxTopInRoom >= 0) top = Math.max(0, Math.min(top, maxTopCanvas));
+        else top = Math.max(maxTopInRoom, Math.min(top, maxTopCanvas));
 
         rectObj.set({ left, top });
         rectObj.setCoords();
@@ -698,11 +783,14 @@
 
             const rectW = inchesToPx(wIn);
             const rectH = inchesToPx(dIn);
+            const leftPx = inchesToPx(xIn);
+            const topPx = inchesToPx(yIn);
+            ensureWorkspaceFitsRectPx(leftPx, topPx, rectW, rectH);
             const isOversize = (wIn > roomWidthInches) || (dIn > roomDepthInches);
             const cornerRadiusPx = getCornerRadiusPx(wIn, dIn, isOversize);
             const rect = new fabric.Rect({
-                left: inchesToPx(xIn),
-                top: inchesToPx(yIn),
+                left: leftPx,
+                top: topPx,
                 width: rectW,
                 height: rectH,
                 originX: "left",
@@ -965,8 +1053,9 @@
         fabricCanvas.add(boundary);
 
         const padW = Math.max(0, canvasWorkspaceWidthPx - roomWidthPx);
+        const padH = Math.max(0, canvasWorkspaceHeightPx - roomDepthPx);
         if (padW > 0) {
-            const workspacePad = new fabric.Rect({
+            const workspacePadRight = new fabric.Rect({
                 left: roomWidthPx,
                 top: 0,
                 width: padW,
@@ -980,19 +1069,40 @@
                 selectable: false,
                 evented: false
             });
-            workspacePad.isWorkspacePad = true;
-            fabricCanvas.add(workspacePad);
-            fabricCanvas.sendToBack(workspacePad);
+            workspacePadRight.isWorkspacePad = true;
+            fabricCanvas.add(workspacePadRight);
+            fabricCanvas.sendToBack(workspacePadRight);
+        }
+        if (padH > 0) {
+            const workspacePadBelow = new fabric.Rect({
+                left: 0,
+                top: roomDepthPx,
+                width: canvasWorkspaceWidthPx,
+                height: padH,
+                originX: "left",
+                originY: "top",
+                fill: "rgba(0, 0, 0, 0.04)",
+                stroke: "rgba(0,0,0,0.12)",
+                strokeWidth: 1,
+                strokeDashArray: [6, 4],
+                selectable: false,
+                evented: false
+            });
+            workspacePadBelow.isWorkspacePad = true;
+            fabricCanvas.add(workspacePadBelow);
+            fabricCanvas.sendToBack(workspacePadBelow);
         }
 
-        // Draw grid for visual clarity.
+        // Draw grid for visual clarity (full workspace: stall + staging).
         gridPx = roomGridInches * scaleInchesToPx;
         if (gridPx > 0) {
             const lineColor = "rgba(0,0,0,0.10)";
             let xLines = 0;
             let yLines = 0;
-            for (let x = 0; x <= roomWidthPx + 0.001; x += gridPx) {
-                const line = new fabric.Line([x, 0, x, roomDepthPx], {
+            const gw = canvasWorkspaceWidthPx;
+            const gh = canvasWorkspaceHeightPx;
+            for (let x = 0; x <= gw + 0.001; x += gridPx) {
+                const line = new fabric.Line([x, 0, x, gh], {
                     stroke: lineColor,
                     strokeWidth: 1.2,
                     selectable: false,
@@ -1002,8 +1112,8 @@
                 fabricCanvas.add(line);
                 xLines++;
             }
-            for (let y = 0; y <= roomDepthPx + 0.001; y += gridPx) {
-                const line = new fabric.Line([0, y, roomWidthPx, y], {
+            for (let y = 0; y <= gh + 0.001; y += gridPx) {
+                const line = new fabric.Line([0, y, gw, y], {
                     stroke: lineColor,
                     strokeWidth: 1.2,
                     selectable: false,
@@ -1191,19 +1301,22 @@
             roomDepthInches = roomDepthInches > 0 ? roomDepthInches : 1;
         }
 
-        // Scale so (room width + staging strip) fits in baseCanvasWidthPx — avoids a huge px strip when the stall is tiny.
+        // Scale so room + horizontal and vertical staging strips fit the pixel budget.
         const effectiveWidthInches = roomWidthInches + stagingStripInches;
+        const effectiveHeightInches = roomDepthInches + stagingStripInchesY;
         scaleInchesToPx = Math.min(
             baseCanvasWidthPx / effectiveWidthInches,
-            baseCanvasHeightPx / roomDepthInches
+            baseCanvasHeightPx / effectiveHeightInches
         );
         roomWidthPx = Math.round(roomWidthInches * scaleInchesToPx);
         roomDepthPx = Math.round(roomDepthInches * scaleInchesToPx);
         workspacePadPx = Math.round(stagingStripInches * scaleInchesToPx);
+        workspacePadYPx = Math.round(stagingStripInchesY * scaleInchesToPx);
         canvasWorkspaceWidthPx = roomWidthPx + workspacePadPx;
+        canvasWorkspaceHeightPx = roomDepthPx + workspacePadYPx;
 
         canvasEl.width = canvasWorkspaceWidthPx;
-        canvasEl.height = roomDepthPx;
+        canvasEl.height = canvasWorkspaceHeightPx;
 
         fabricCanvas = new fabric.Canvas(canvasEl, {
             selection: true,
@@ -1219,7 +1332,9 @@
             initialGridInches: getGridInches(),
             canvasSize: { w: canvasEl.width, h: canvasEl.height },
             workspacePadPx,
-            canvasWorkspaceWidthPx
+            workspacePadYPx,
+            canvasWorkspaceWidthPx,
+            canvasWorkspaceHeightPx
         });
 
         // Room boundary + grid.
@@ -1510,11 +1625,14 @@
 
                 const rectW = inchesToPx(wIn);
                 const rectH = inchesToPx(dIn);
+                const leftPx = inchesToPx(xIn);
+                const topPx = inchesToPx(yIn);
+                ensureWorkspaceFitsRectPx(leftPx, topPx, rectW, rectH);
                 const isOversize = (wIn > roomWidthInches) || (dIn > roomDepthInches);
                 const cornerRadiusPx = getCornerRadiusPx(wIn, dIn, isOversize);
                 const rect = new fabric.Rect({
-                    left: inchesToPx(xIn),
-                    top: inchesToPx(yIn),
+                    left: leftPx,
+                    top: topPx,
                     width: rectW,
                     height: rectH,
                     originX: "left",
@@ -1550,8 +1668,8 @@
             });
 
             reorderInventoryByDepth();
-        fabricCanvas.requestRenderAll();
-        fabricCanvas.renderAll();
+            fabricCanvas.requestRenderAll();
+            fabricCanvas.renderAll();
             isRestoring = false;
 
             // Initialize undo stack with the restored layout.
