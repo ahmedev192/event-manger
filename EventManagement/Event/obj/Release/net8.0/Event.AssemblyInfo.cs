@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Vastness Technology Pvt. Ltd.")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+176fa6acb1ba02e01fe84fb16ad02ed71e2e4c84")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+231bcf99f4ab23adf31d6703278725ed5c4c3148")]
 [assembly: System.Reflection.AssemblyProductAttribute("Event Management")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Event")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
