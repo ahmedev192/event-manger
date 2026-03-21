@@ -173,9 +173,9 @@
                                                         <button type="button" class="btn btn-success" onclick="roomDesignSave()">Save</button>
                                                         <button type="button" class="btn btn-secondary" onclick="roomDesignClear()">Clear</button>
 
-                                                        <div style="margin-left:auto; display:flex; gap:10px; align-items:center;">
-                                                            <span style="font-weight:600;">Grid (inches)</span>
-                                                            <input id="gridInchesInput" class="form-control" style="width:110px;" type="number" min="1" step="1" value="@Model.gridInches" />
+                                                        <div style="margin-left:auto; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                                                            <span style="font-weight:600;" title="Spacing of the lines drawn on the canvas. Placement still snaps every 1 inch so multiple items can sit inside one large cell.">Grid (inches)</span>
+                                                            <input id="gridInchesInput" class="form-control" style="width:110px;" type="number" min="1" step="1" value="@Model.gridInches" title="Line spacing on the canvas. Items snap every 1 in for placement." />
                                                         </div>
                                                     </div>
                                                 </div>

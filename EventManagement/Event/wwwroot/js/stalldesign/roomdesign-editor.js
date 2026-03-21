@@ -72,7 +72,14 @@
     }
 
     let roomGridInches = Number(design.gridInches || (gridInput ? gridInput.value : 1));
-    let gridPx = 1;
+    /** Pixel step for drawing major grid lines (matches "Grid (inches)" UI). */
+    let visualGridPx = 1;
+    /**
+     * Pixel step for snap / overlap search. Kept at 1 inch so several small pieces can share
+     * one large visual grid cell (a coarse UI grid no longer limits how many items fit).
+     */
+    let placementSnapPx = 1;
+    const PLACEMENT_SNAP_INCHES = 1;
 
     dlog('Initial design values (raw):', {
         bookingId: design.bookingId,
@@ -317,7 +324,7 @@
         // UX: If grid is bigger than the room, snap will collapse everything to (0,0).
         // Clamp grid size to something that can actually divide the smaller room side.
         const minRoomSide = Math.max(1, Math.floor(Math.min(roomWidthInches || 0, roomDepthInches || 0)));
-        const desired = (Number.isFinite(v) && v > 0) ? v : 6;
+        const desired = (Number.isFinite(v) && v > 0) ? v : 1;
         const clamped = Math.max(1, Math.min(desired, minRoomSide));
 
         if (gridInput && Number(gridInput.value) !== clamped) {
@@ -336,8 +343,15 @@
         return px / scaleInchesToPx;
     }
 
+    /** Recompute visual grid (lines) vs placement snap after scale or roomGridInches changes. */
+    function syncGridPixels() {
+        visualGridPx = Math.max(0.25, roomGridInches * scaleInchesToPx);
+        placementSnapPx = Math.max(1, inchesToPx(PLACEMENT_SNAP_INCHES));
+    }
+
     function snapPx(valuePx) {
-        return Math.round(valuePx / gridPx) * gridPx;
+        const step = placementSnapPx > 0 ? placementSnapPx : 1;
+        return Math.round(valuePx / step) * step;
     }
 
     function aabbOverlapPx(l1, t1, w1, h1, l2, t2, w2, h2) {
@@ -376,7 +390,7 @@
      * First grid-aligned position inside the stall that fits WxH without overlapping other items (or null).
      */
     function findFirstFreeSlotInRoom(wPx, hPx, excludeFabricObj) {
-        if (!fabricCanvas || gridPx <= 0) return null;
+        if (!fabricCanvas || placementSnapPx <= 0) return null;
         const others = getInventoryRectsForOverlap(excludeFabricObj);
         const maxLeftInRoom = roomWidthPx - wPx;
         const maxTopInRoom = roomDepthPx - hPx;
@@ -384,9 +398,10 @@
         const maxLc = maxLeftInRoom >= 0 ? maxLeftInRoom : 0;
         const minTc = maxTopInRoom >= 0 ? 0 : maxTopInRoom;
         const maxTc = maxTopInRoom >= 0 ? maxTopInRoom : 0;
+        const step = placementSnapPx;
 
-        for (let ty = minTc; ty <= maxTc + 1e-6; ty += gridPx) {
-            for (let lx = minLc; lx <= maxLc + 1e-6; lx += gridPx) {
+        for (let ty = minTc; ty <= maxTc + 1e-6; ty += step) {
+            for (let lx = minLc; lx <= maxLc + 1e-6; lx += step) {
                 const l = clampLeftInRoomPx(lx, wPx, maxLeftInRoom);
                 const t = clampTopInRoomPx(ty, hPx, maxTopInRoom);
                 if (!hitsAnyInventory(l, t, wPx, hPx, others)) {
@@ -406,7 +421,7 @@
      * @returns {boolean} true if non-overlapping placement in room; false if room is full (still overlapping).
      */
     function resolveNonOverlappingGridPosition(rectObj, excludeFabricObj) {
-        if (!fabricCanvas || !rectObj || gridPx <= 0) return false;
+        if (!fabricCanvas || !rectObj || placementSnapPx <= 0) return false;
 
         const w = rectObj.getScaledWidth();
         const h = rectObj.getScaledHeight();
@@ -638,7 +653,7 @@
             const clampedGrid = Math.max(1, Math.min(savedGrid, minRoomSide));
 
             roomGridInches = clampedGrid;
-            gridPx = roomGridInches * scaleInchesToPx;
+            syncGridPixels();
             if (gridInput) gridInput.value = String(roomGridInches);
             drawRoomBoundaryAndGrid();
         }
@@ -941,15 +956,15 @@
         boundary.isRoomBoundary = true;
         fabricCanvas.add(boundary);
 
-        // Draw grid for visual clarity (stall footprint only).
-        gridPx = roomGridInches * scaleInchesToPx;
-        if (gridPx > 0) {
+        // Draw major grid lines at "Grid (inches)" spacing; placement still snaps on a finer step.
+        syncGridPixels();
+        if (visualGridPx > 0) {
             const lineColor = "rgba(0,0,0,0.10)";
             let xLines = 0;
             let yLines = 0;
             const gw = roomWidthPx;
             const gh = roomDepthPx;
-            for (let x = 0; x <= gw + 0.001; x += gridPx) {
+            for (let x = 0; x <= gw + 0.001; x += visualGridPx) {
                 const line = new fabric.Line([x, 0, x, gh], {
                     stroke: lineColor,
                     strokeWidth: 1.2,
@@ -960,7 +975,7 @@
                 fabricCanvas.add(line);
                 xLines++;
             }
-            for (let y = 0; y <= gh + 0.001; y += gridPx) {
+            for (let y = 0; y <= gh + 0.001; y += visualGridPx) {
                 const line = new fabric.Line([0, y, gw, y], {
                     stroke: lineColor,
                     strokeWidth: 1.2,
@@ -972,7 +987,7 @@
                 yLines++;
             }
 
-            dlog('grid lines drawn:', { xLines, yLines, gridPx });
+            dlog('grid lines drawn:', { xLines, yLines, visualGridPx, placementSnapPx });
 
             // Ensure grid stays behind all placed items.
             fabricCanvas.getObjects().forEach(o => {
@@ -1182,7 +1197,7 @@
 
         // Room boundary + grid.
         roomGridInches = getGridInches();
-        gridPx = roomGridInches * scaleInchesToPx;
+        syncGridPixels();
         drawRoomBoundaryAndGrid();
 
         // Fabric event hooks.
@@ -1419,8 +1434,8 @@
         if (gridInput) {
             gridInput.addEventListener("change", function () {
                 roomGridInches = getGridInches();
-                gridPx = roomGridInches * scaleInchesToPx;
-                dlog('gridInput change -> re-snap', { roomGridInches, gridPx });
+                syncGridPixels();
+                dlog('gridInput change -> re-snap', { roomGridInches, visualGridPx, placementSnapPx });
                 drawRoomBoundaryAndGrid();
 
                 // Re-apply snapping with the new grid.
@@ -1458,7 +1473,7 @@
                 const clampedGrid = Math.max(1, Math.min(savedGrid, minRoomSide));
 
                 roomGridInches = clampedGrid;
-                gridPx = roomGridInches * scaleInchesToPx;
+                syncGridPixels();
                 if (gridInput) gridInput.value = String(roomGridInches);
                 drawRoomBoundaryAndGrid();
             }
