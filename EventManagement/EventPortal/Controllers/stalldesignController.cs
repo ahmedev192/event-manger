@@ -93,7 +93,7 @@ namespace EventPortal.Controllers
 
                     // Active inventory items from `inventorymaster` (rectangles to place).
                     model.inventoryItems = new List<roomdesigninventoryitemDTO>();
-                    sqlstr = " select id,itemcode,itemname,itemlength,itemwidth,recstatus " +
+                    sqlstr = " select id,itemcode,itemname,itemlength,itemwidth,itemprice,recstatus " +
                               " from inventorymaster " +
                               " where isnull(recstatus,'')='Active' ";
                     dt = clsgen.FillDataTable(sqlstr, "inventorymaster", constr);
@@ -110,7 +110,8 @@ namespace EventPortal.Controllers
                                 // - `itemlength` => X width
                                 // - `itemwidth`  => Y depth
                                 widthInches = clsgen.Null2lng(dt.Rows[cnt]["itemlength"]),
-                                depthInches = clsgen.Null2lng(dt.Rows[cnt]["itemwidth"])
+                                depthInches = clsgen.Null2lng(dt.Rows[cnt]["itemwidth"]),
+                                itemprice = clsgen.Null2Dbl(dt.Rows[cnt]["itemprice"])
                             });
                         }
                     }
@@ -224,12 +225,87 @@ WHERE stallbooking.bookingid = @AllocationId";
                         }
                     }
 
-                    using (var cmd = new SqlCommand(sqlstr, con))
+                    // Parse layout to aggregate qty per inventoryId for `stallbookinginventory`.
+                    JObject layoutRoot;
+                    try
                     {
-                        cmd.Parameters.AddWithValue("@AllocationId", request.allocationId);
-                        cmd.Parameters.AddWithValue("@JsonLayout", jsonLayout);
-                        cmd.Parameters.AddWithValue("@DesignId", Guid.NewGuid());
-                        await cmd.ExecuteNonQueryAsync();
+                        layoutRoot = JObject.Parse(string.IsNullOrWhiteSpace(jsonLayout) ? "{}" : jsonLayout);
+                    }
+                    catch (JsonException)
+                    {
+                        Response.StatusCode = (int)HttpStatusCode.BadRequest;
+                        return Json("Invalid JsonLayout payload.");
+                    }
+
+                    var itemsArray = layoutRoot["items"] as JArray ?? new JArray();
+
+                    var inventoryAgg = itemsArray
+                        .Where(t => t != null && t["inventoryId"] != null)
+                        .Select(t =>
+                        {
+                            var invId = Guid.TryParse(t["inventoryId"]?.ToString(), out var g) ? g : Guid.Empty;
+                            var qty = 1; // each JSON instance is one placed rectangle
+                            var itempriceToken = t["itemprice"];
+                            decimal itemprice = 0;
+                            try
+                            {
+                                if (itempriceToken != null && itempriceToken.Type != JTokenType.Null)
+                                {
+                                    itemprice = Convert.ToDecimal(itempriceToken.ToString());
+                                }
+                            }
+                            catch
+                            {
+                                itemprice = 0;
+                            }
+                            return new { invId, qty, itemprice };
+                        })
+                        .Where(x => x.invId != Guid.Empty)
+                        .GroupBy(x => x.invId)
+                        .Select(g => new
+                        {
+                            inventoryId = g.Key,
+                            qty = g.Sum(x => x.qty),
+                            // Assumes itemprice is constant per inventoryId.
+                            itemprice = g.First().itemprice
+                        })
+                        .ToList();
+
+                    using (var tx = con.BeginTransaction())
+                    {
+                        using (var cmd = new SqlCommand(sqlstr, con, tx))
+                        {
+                            cmd.Parameters.AddWithValue("@AllocationId", request.allocationId);
+                            cmd.Parameters.AddWithValue("@JsonLayout", jsonLayout);
+                            cmd.Parameters.AddWithValue("@DesignId", Guid.NewGuid());
+                            await cmd.ExecuteNonQueryAsync();
+                        }
+
+                        // Refresh aggregated inventory rows for this booking.
+                        const string sqlDelInv = "DELETE FROM stallbookinginventory WHERE bookingid = @AllocationId";
+                        using (var cmdDel = new SqlCommand(sqlDelInv, con, tx))
+                        {
+                            cmdDel.Parameters.AddWithValue("@AllocationId", request.allocationId);
+                            await cmdDel.ExecuteNonQueryAsync();
+                        }
+
+                        const string sqlInsInv = @"
+INSERT INTO stallbookinginventory (bookingid, inventoryid, qty, itemprice)
+VALUES (@AllocationId, @InventoryId, @Qty, @ItemPrice);";
+
+                        foreach (var row in inventoryAgg)
+                        {
+                            using (var cmdIns = new SqlCommand(sqlInsInv, con, tx))
+                            {
+                                cmdIns.Parameters.AddWithValue("@AllocationId", request.allocationId);
+                                cmdIns.Parameters.AddWithValue("@InventoryId", row.inventoryId);
+                                cmdIns.Parameters.AddWithValue("@Qty", row.qty);
+                                cmdIns.Parameters.AddWithValue("@ItemPrice", row.itemprice);
+                                await cmdIns.ExecuteNonQueryAsync();
+                            }
+                        }
+
+                        tx.Commit();
                     }
                 }
 
@@ -244,6 +320,12 @@ WHERE stallbooking.bookingid = @AllocationId";
                     msg.IndexOf("Invalid object name", StringComparison.OrdinalIgnoreCase) >= 0)
                 {
                     return Json("Database table `roomdesign` is missing. Run `create_roomdesign_table.sql` first.");
+                }
+
+                if (msg.IndexOf("stallbookinginventory", StringComparison.OrdinalIgnoreCase) >= 0 &&
+                    msg.IndexOf("Invalid object name", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    return Json("Database table `stallbookinginventory` is missing. Run `create_stallbookinginventory_table.sql` first.");
                 }
 
                 if (msg.IndexOf("Could not open a connection", StringComparison.OrdinalIgnoreCase) >= 0 ||

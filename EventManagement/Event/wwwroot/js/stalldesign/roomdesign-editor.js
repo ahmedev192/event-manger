@@ -465,6 +465,7 @@
 
         rectObj.set({ left, top });
         rectObj.setCoords();
+        syncInventoryLabelForRect(rectObj);
     }
 
     function getCornerRadiusPx(wIn, dIn, isOversize) {
@@ -567,6 +568,7 @@
                 inventoryId: o.inventoryId,
                 itemcode: o.itemcode || "",
                 itemname: o.itemname || "",
+                itemprice: o.itemprice || 0,
                 xInches: Math.round(pxToInches(o.left) * 100) / 100,
                 yInches: Math.round(pxToInches(o.top) * 100) / 100,
                 widthInches: o.widthInches,
@@ -624,7 +626,12 @@
     function clearPlacedItems() {
         const items = fabricCanvas.getObjects().filter(o => o && o.inventoryId);
         dlog('clearPlacedItems removing:', items.length);
-        items.forEach(o => fabricCanvas.remove(o));
+        items.forEach(o => {
+            if (o && o.labelObj) {
+                try { fabricCanvas.remove(o.labelObj); } catch (_) { /* ignore */ }
+            }
+            fabricCanvas.remove(o);
+        });
     }
 
     function restoreFromSnapshot(snapshotJson) {
@@ -706,10 +713,16 @@
             rect.depthInches = dIn;
             rect.itemname = item.itemname || "";
             rect.itemcode = item.itemcode || "";
+            rect.itemprice = item.itemprice || 0;
 
             clampAndSnapRect(rect);
             resolveNonOverlappingGridPosition(rect, null);
+            // Create indicator label inside the rectangle.
+            rect.labelObj = buildInventoryLabel(rect.itemcode, rect.itemname, rectW, rectH);
             fabricCanvas.add(rect);
+            fabricCanvas.add(rect.labelObj);
+            syncInventoryLabelForRect(rect);
+            fabricCanvas.bringToFront(rect.labelObj);
         });
 
         isRestoring = false;
@@ -748,6 +761,9 @@
         });
         if (!active || !active.inventoryId) return;
         suppressHistory = true;
+        if (active && active.labelObj) {
+            try { fabricCanvas.remove(active.labelObj); } catch (_) { /* ignore */ }
+        }
         fabricCanvas.remove(active);
         fabricCanvas.discardActiveObject();
         fabricCanvas.requestRenderAll();
@@ -826,7 +842,8 @@
                 itemcode: target.getAttribute("data-itemcode"),
                 itemname: target.getAttribute("data-itemname"),
                 widthInches: Number(target.getAttribute("data-width-inches") || 0),
-                depthInches: Number(target.getAttribute("data-depth-inches") || 0)
+                    depthInches: Number(target.getAttribute("data-depth-inches") || 0),
+                    itemprice: Number(target.getAttribute("data-itemprice") || 0)
             };
 
             dlog('onInventoryDragStart data:', data);
@@ -835,6 +852,53 @@
             derr('onInventoryDragStart failed:', e);
         }
     };
+
+    const INVENTORY_LABEL_PAD_PX = 4;
+
+    function truncateText(str, maxLen) {
+        if (str === null || str === undefined) return "";
+        const s = String(str);
+        if (s.length <= maxLen) return s;
+        if (maxLen <= 1) return "…";
+        return s.substring(0, maxLen - 1) + "…";
+    }
+
+    function buildInventoryLabel(itemcode, itemname, rectWpx, rectHpx) {
+        const minSidePx = Math.min(rectWpx, rectHpx);
+        const fontSize = Math.max(10, Math.min(18, Math.floor(minSidePx * 0.25)));
+        const itemnameMaxLen = minSidePx < 40 ? 10 : (minSidePx < 80 ? 16 : 24);
+        const truncatedName = truncateText(itemname, itemnameMaxLen);
+
+        const labelText = `${itemcode || ""}\n${truncatedName || ""}`.trim();
+        return new fabric.Textbox(labelText, {
+            left: INVENTORY_LABEL_PAD_PX,
+            top: INVENTORY_LABEL_PAD_PX,
+            width: Math.max(1, rectWpx - INVENTORY_LABEL_PAD_PX * 2),
+            height: Math.max(1, rectHpx - INVENTORY_LABEL_PAD_PX * 2),
+            originX: "left",
+            originY: "top",
+            fontSize: fontSize,
+            fontWeight: "bold",
+            lineHeight: 1.1,
+            fill: "#0b2b4c",
+            textAlign: "left",
+            selectable: false,
+            evented: false,
+            editable: false,
+            breakWords: true,
+            splitByGrapheme: false,
+            padding: 0
+        });
+    }
+
+    function syncInventoryLabelForRect(rectObj) {
+        if (!rectObj || !rectObj.labelObj) return;
+        rectObj.labelObj.set({
+            left: rectObj.left + INVENTORY_LABEL_PAD_PX,
+            top: rectObj.top + INVENTORY_LABEL_PAD_PX
+        });
+        rectObj.labelObj.setCoords();
+    }
 
     function addRectForDrop(itemData, dropXpx, dropYpx) {
         const wIn = Number(itemData.widthInches || 0);
@@ -893,6 +957,7 @@
         rect.depthInches = dIn;
         rect.itemcode = itemData.itemcode || "";
         rect.itemname = itemData.itemname || "";
+        rect.itemprice = itemData.itemprice || 0;
 
         clampAndSnapRect(rect);
         const placedOk = resolveNonOverlappingGridPosition(rect, null);
@@ -901,7 +966,12 @@
             return;
         }
 
+        // Create a non-interactive indicator label inside the rectangle.
+        rect.labelObj = buildInventoryLabel(rect.itemcode, rect.itemname, rectW, rectH);
         fabricCanvas.add(rect);
+        fabricCanvas.add(rect.labelObj);
+        syncInventoryLabelForRect(rect);
+        fabricCanvas.bringToFront(rect.labelObj);
         fabricCanvas.setActiveObject(rect);
         reorderInventoryByDepth();
         rect.setCoords();
@@ -1253,6 +1323,7 @@
                         moved.setCoords();
                         alert(ROOM_FULL_MSG);
                     }
+                    syncInventoryLabelForRect(moved);
                     delete moved._roomDragStart;
                 }
                 reorderInventoryByDepth();
@@ -1445,6 +1516,7 @@
                 placed.forEach(o => {
                     clampAndSnapRect(o);
                     resolveNonOverlappingGridPosition(o, o);
+                    syncInventoryLabelForRect(o);
                 });
                 suppressHistory = false;
 
@@ -1534,10 +1606,16 @@
                 rect.depthInches = dIn;
                 rect.itemname = item.itemname || "";
                 rect.itemcode = item.itemcode || "";
+                rect.itemprice = item.itemprice || 0;
 
                 clampAndSnapRect(rect);
                 resolveNonOverlappingGridPosition(rect, null);
+                // Create indicator label inside the rectangle.
+                rect.labelObj = buildInventoryLabel(rect.itemcode, rect.itemname, rectW, rectH);
                 fabricCanvas.add(rect);
+                fabricCanvas.add(rect.labelObj);
+                syncInventoryLabelForRect(rect);
+                fabricCanvas.bringToFront(rect.labelObj);
 
                 if (DEBUG && (!rect.inventoryId || !rect.widthInches || !rect.depthInches)) {
                     derr('loadInitialLayout: suspicious item data:', item);

@@ -30,3 +30,5 @@ _remote_*.js
 _stalldesign_remote.html
 *.rar
 *.zip
+config.bat
+node_modules

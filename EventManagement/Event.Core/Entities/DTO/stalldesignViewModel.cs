@@ -8,6 +8,7 @@ namespace Event.Core.Entities.DTO
         public Guid inventoryId { get; set; }
         public string itemcode { get; set; }
         public string itemname { get; set; }
+        public Double itemprice { get; set; }
 
         // Values are stored in inches (as per `inventorymaster`).
         // We map `inventorymaster.itemlength` -> X width, `inventorymaster.itemwidth` -> Y depth.
